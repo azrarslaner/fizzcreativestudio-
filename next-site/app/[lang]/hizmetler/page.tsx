@@ -6,7 +6,6 @@ import { buildMetadata } from "@/lib/seo";
 import { seo, services, servicesPage } from "@/lib/content";
 import { ArrowUR } from "@/components/Arrow";
 import Icon from "@/components/Icons";
-import Deco from "@/components/Deco";
 import CtaBand from "@/components/CtaBand";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -32,7 +31,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
               <span className="dotc">.</span>
             </h1>
           </div>
-          <div className="m-side"><Deco name="statue" className="deco-side" /><p className="m-intro">{sp.intro[lang]}</p></div>
+          <p className="m-intro">{sp.intro[lang]}</p>
         </div>
       </section>
 

@@ -4,7 +4,6 @@ import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { EMAIL, INSTAGRAM, INSTAGRAM_URL, contactPage, aboutPage, seo } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
-import Deco from "@/components/Deco";
 import Icon from "@/components/Icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -40,7 +39,6 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               <span style={{ fontSize: 19 }}>{aboutPage.cities[lang]}</span>
             </li>
           </ul>
-          <Deco name="blob" className="deco-inline" />
         </div>
         <ContactForm lang={lang} />
       </div>
