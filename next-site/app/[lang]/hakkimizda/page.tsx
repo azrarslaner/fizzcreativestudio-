@@ -17,16 +17,31 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
   const a = aboutPage;
   return (
     <>
-      <section className="page-head" style={{ background: "var(--cream-hero)", paddingBottom: 0 }}>
-        <div className="wrap">
-          <p className="eyebrow coral">{a.eyebrow[lang]}</p>
-          <h1 className="display-h">
-            {a.titleA[lang]} <span className="it">{a.titleB[lang]}</span>
-          </h1>
-          <p className="lead">{a.intro[lang]}</p>
-        </div>
-        <div className="about-art" style={{ marginTop: 24 }}>
-          <img src="/assets/hero/founders-collage.webp" alt={home.collageAlt[lang]} width={1666} height={944} decoding="async" />
+      <section className="about-hero">
+        <div className="wrap about-hero-grid">
+          <div className="about-copy">
+            <p className="eyebrow">{a.eyebrow[lang]}</p>
+            <h1 className="m-title it-title">
+              {a.titleA[lang]} <span className="it">{a.titleB[lang]}</span>
+            </h1>
+            <p className="lead" style={{ marginTop: 22 }}>{a.intro[lang]}</p>
+            <ul className="facts">
+              {a.facts.map((f) => (
+                <li key={f.l.en}>
+                  <b>{f.n}</b>
+                  <span>{f.l[lang]}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="about-frame">
+            <span className="scrap-back" aria-hidden="true" />
+            <img src="/assets/hero/founders-collage.webp" alt={home.collageAlt[lang]} width={1666} height={944} decoding="async" fetchPriority="high" />
+            <svg className="doodle-arrow about-doodle" viewBox="0 0 140 70" fill="none" aria-hidden="true">
+              <path d="M4 6C30 52 90 64 132 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <path d="M112 30 133 36 120 54" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
         </div>
       </section>
 

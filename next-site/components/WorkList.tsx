@@ -1,11 +1,8 @@
 "use client";
-import Image from "next/image";
-import Link from "next/link";
 import { useState } from "react";
-import { PATHS, href, type Lang } from "@/lib/i18n";
-import { common, projects, workPage, type ServiceKey } from "@/lib/content";
-import { LOGO, CARD } from "./logos";
-import { ArrowUR } from "./Arrow";
+import { type Lang } from "@/lib/i18n";
+import { projects, workPage, type ServiceKey } from "@/lib/content";
+import ProjectCard from "./ProjectCard";
 
 const ORDER: ("all" | ServiceKey)[] = ["all", "branding", "social", "web", "growth"];
 
@@ -24,52 +21,17 @@ export default function WorkList({ lang }: { lang: Lang }) {
       <p className="sr-only" role="status" aria-live="polite" style={{ position: "absolute", left: -9999 }}>
         {visible.length}
       </p>
-      <div className="work-rows">
-        {visible.map((p) => {
-          const logo = LOGO[p.slug];
-          return (
-            <article key={p.slug} className="wrow" style={{ background: p.theme.bg, color: p.theme.ink }} aria-labelledby={`wr-${p.slug}`}>
-              <div className="wrow-art">
-                <div className="wrow-brand">
-                  {logo.chip ? (
-                    <div className="chip">
-                      <img src={logo.src} alt={p.name} width={logo.w} height={logo.h} loading="lazy" />
-                    </div>
-                  ) : (
-                    <img src={logo.src} alt={p.name} width={logo.w} height={logo.h} loading="lazy" />
-                  )}
-                </div>
-                <div className="wrow-shot">
-                  <Image
-                    src={CARD[p.slug].src}
-                    alt={CARD[p.slug].alt[lang]}
-                    width={CARD[p.slug].w}
-                    height={CARD[p.slug].h}
-                    sizes="(max-width: 860px) 100vw, 30vw"
-                    style={{ objectPosition: CARD[p.slug].pos }}
-                  />
-                </div>
-              </div>
-              <div className="wrow-text">
-                <div>
-                  <div className="tags">
-                    {p.services.map((s) => (
-                      <span className="tag" key={s}>
-                        {workPage.filters[s][lang]}
-                      </span>
-                    ))}
-                  </div>
-                  <h2 id={`wr-${p.slug}`}>{p.name}.</h2>
-                  <p>{p.short[lang]}</p>
-                </div>
-                <span className="go">
-                  {common.readMore[lang]} <ArrowUR />
-                </span>
-              </div>
-              <Link className="cover" href={href(lang, `${PATHS.work}/${p.slug}`)} aria-labelledby={`wr-${p.slug}`} />
-            </article>
-          );
-        })}
+      <div className="work-grid-cards">
+        {visible.map((p) => (
+          <div key={p.slug} className="wcell">
+            <ProjectCard p={p} lang={lang} eager />
+            <ul className="wtags" aria-label={workPage.delivered[lang]}>
+              {p.services.map((s) => (
+                <li key={s}>{workPage.filters[s][lang]}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
         {visible.length === 0 && <p>{workPage.empty[lang]}</p>}
       </div>
     </>

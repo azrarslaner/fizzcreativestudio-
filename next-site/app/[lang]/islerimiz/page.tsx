@@ -19,11 +19,12 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
     <>
       <section className="page-head">
         <div className="wrap">
-          <p className="eyebrow coral">{workPage.eyebrow[lang]}</p>
-          <h1 className="display-h">
-            {workPage.titleA[lang]} <span className="it">{workPage.titleB[lang]}</span>
+          <p className="eyebrow">{workPage.eyebrow[lang]}</p>
+          <h1 className="m-title">
+            {workPage.titleA[lang]}
+            <span className="dotc">.</span>
           </h1>
-          <p className="lead">{workPage.intro[lang]}</p>
+          <p className="lead" style={{ marginTop: 18 }}>{workPage.intro[lang]}</p>
           <WorkList lang={lang} />
         </div>
       </section>

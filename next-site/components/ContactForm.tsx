@@ -137,7 +137,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
         </label>
         {err("consent")}
       </div>
-      <button className="btn" type="submit" disabled={status === "sending"} style={{ justifySelf: "start" }}>
+      <button className="btn" type="submit" disabled={status === "sending"} style={{ justifyContent: "center", width: "100%" }}>
         {status === "sending" ? f.sending[lang] : f.send[lang]}
       </button>
       <div id="form-status" ref={statusRef} tabIndex={-1} aria-live="polite">

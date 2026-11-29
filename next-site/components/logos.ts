@@ -12,11 +12,11 @@ export const CROP: Record<string, { pos: string; z: number; o: string }> = {
 };
 
 /**
- * Card photos supplied by Azra (AI-generated visuals, 2026-11-29). Cropped to the photo area only:
- * the baked-in logos, like badge and card text were cropped out, and the original logo files are overlaid instead.
+ * Complete project card images supplied by Azra (AI-generated, 2026-11-29), used exactly as delivered.
+ * Each file already contains the card title, description and button; the site only adds the link.
  */
-export const CARD: Record<string, { src: string; w: number; h: number; pos: string; alt: { tr: string; en: string; sq: string } }> = {
-  "beim-agency": { src: "/assets/projects/cards/beim-card.webp", w: 550, h: 464, pos: "50% 40%", alt: { tr: "Mor ışıklı bir ortamda monitörde gülümseyen içerik üreticisi", en: "A creator smiling on a camera monitor under purple lights", sq: "Një krijuese që buzëqesh në monitor nën drita vjollcë" } },
-  "tayga-pets": { src: "/assets/projects/cards/tayga-card.webp", w: 895, h: 637, pos: "22% 40%", alt: { tr: "Krem renkli sweatshirt giymiş bir Cavalier köpeği", en: "A Cavalier dog wearing a cream sweatshirt", sq: "Një qen Cavalier me duks krem" } },
-  "mbreti-i-flokut": { src: "/assets/projects/cards/mbreti-card.webp", w: 490, h: 600, pos: "50% 50%", alt: { tr: "Bitkiler, ahşap ışıklı panel ve krem koltuklu bekleme alanı", en: "A waiting area with plants, a lit wood panel and a cream armchair", sq: "Një hapësirë pritjeje me bimë, panel druri me dritë dhe kolltuk krem" } },
+export const CARD: Record<string, { src: string; w: number; h: number; alt: { tr: string; en: string; sq: string } }> = {
+  "beim-agency": { src: "/assets/projects/cards/beim-full.webp", w: 1448, h: 1086, alt: { tr: "BEIM Agency: influencer marketing, kreatif kampanyalar ve marka iş birlikleri. Projeyi incele", en: "BEIM Agency: influencer marketing, creative campaigns and brand partnerships. View project", sq: "BEIM Agency: influencer marketing, fushata kreative dhe bashkëpunime brendesh. Shiko projektin" } },
+  "tayga-pets": { src: "/assets/projects/cards/tayga-full.webp", w: 1536, h: 1024, alt: { tr: "Tayga Pets: evcil dostlar için özel tasarım, nakışlı kıyafetler. Projeyi incele", en: "Tayga Pets: custom-designed embroidered clothes for pets. View project", sq: "Tayga Pets: veshje të qëndisura të dizajnuara posaçërisht për kafshët. Shiko projektin" } },
+  "mbreti-i-flokut": { src: "/assets/projects/cards/mbreti-full.webp", w: 1448, h: 1086, alt: { tr: "Mbreti i Flokut: saç ekimi ve güzellik uygulamaları alanında uzman klinik. Projeyi incele", en: "Mbreti i Flokut: clinic specialising in hair transplants and beauty treatments. View project", sq: "Mbreti i Flokut: klinikë e specializuar në transplant flokësh dhe trajtime bukurie. Shiko projektin" } },
 };

@@ -53,4 +53,8 @@ Note: the route needs a Node server runtime (Vercel, Netlify, a Node host). It w
 
 ## Card visuals (AI-generated, supplied by Azra)
 
-`public/assets/projects/cards/*.webp` are crops of AI-generated visuals provided on 2026-11-29. Only the photo area is used; the baked-in logos, the like badge and card text were cropped out and the original logo files are overlaid by the site instead. They are not photographs of the real clinic, dog or event. Swap them for real photos when available (`CARD` in `components/logos.ts`). The case pages still show the real website screenshots.
+`public/assets/projects/cards/*-full.webp` are the three complete project cards supplied on 2026-11-29 (image, title, description and button baked in), shown exactly as delivered and only wrapped in a link (`components/ProjectCard.tsx`, `CARD` in `components/logos.ts`). They are AI-generated, not photographs of the real clinic, dog or event, and the BEIM card contains a "1,28B" like badge. Swap them for real photos when available. Case pages still show the real website screenshots.
+
+## Page layouts from the mockup
+
+Services, process, about and contact follow Azra's mockup (paper-scrap service cards with icons, icon blobs joined by arrows, about with collage and facts, contact with icon list). Mockup details that are not real data were not carried over: the "3+ / 200+ / 10+" stats (replaced by true facts: 2 founders, 2 cities, 3 languages) and the placeholder contact details (real email and Instagram are used).

@@ -27,7 +27,7 @@ export default function Header({ lang }: { lang: Lang }) {
   const burger = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const homeLike = base === "/" || base === PATHS.about;
+  const homeLike = [PATHS.home, PATHS.about, PATHS.services, PATHS.process, PATHS.contact].includes(base as never);
 
   useEffect(() => {
     if (!open) return;

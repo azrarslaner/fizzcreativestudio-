@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { processPage, seo } from "@/lib/content";
-import Steps from "@/components/Steps";
+import StepsIcons from "@/components/StepsIcons";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 
@@ -19,18 +19,21 @@ export default async function ProcessPage({ params }: { params: Promise<{ lang: 
   const p = processPage;
   return (
     <>
-      <section className="page-head">
-        <div className="wrap">
-          <p className="eyebrow coral">{p.eyebrow[lang]}</p>
-          <h1 className="display-h">
-            {p.titleA[lang]} <span className="it">{p.titleB[lang]}</span>
-          </h1>
-          <p className="lead">{p.intro[lang]}</p>
+      <section className="page-head m-head">
+        <div className="wrap m-head-grid">
+          <div>
+            <p className="eyebrow">{p.eyebrow[lang]}</p>
+            <h1 className="m-title">
+              {p.titleA[lang]}
+              <span className="dotc">.</span>
+            </h1>
+          </div>
+          <p className="m-intro">{p.intro[lang]}</p>
         </div>
       </section>
       <section className="section tight" style={{ paddingTop: 24 }}>
         <div className="wrap">
-          <Steps lang={lang} />
+          <StepsIcons lang={lang} />
           <p className="hand" style={{ marginTop: 44 }}>{p.timing[lang]}</p>
         </div>
       </section>

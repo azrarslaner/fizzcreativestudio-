@@ -4,6 +4,7 @@ import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { EMAIL, INSTAGRAM, INSTAGRAM_URL, contactPage, aboutPage, seo } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
+import Icon from "@/components/Icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -16,25 +17,25 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   if (!isLang(lang)) notFound();
   const c = contactPage;
   return (
-    <section className="page-head">
+    <section className="page-head m-head">
       <div className="wrap contact-grid">
         <div>
-          <p className="eyebrow coral">{c.eyebrow[lang]}</p>
-          <h1 className="display-h">
+          <p className="eyebrow">{lang === "tr" ? "Bizimle iletişime geçin" : lang === "en" ? "Get in touch" : "Lidhuni me ne"}</p>
+          <h1 className="m-title it-title contact-title">
             {c.titleA[lang]} <span className="it">{c.titleB[lang]}</span>
           </h1>
           <p className="lead">{c.text[lang]}</p>
           <ul className="contact-list">
             <li>
-              <span className="k">{c.form.email[lang]}</span>
+              <Icon name="mail" size={26} />
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </li>
             <li>
-              <span className="k">Instagram</span>
+              <Icon name="insta" size={26} />
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@{INSTAGRAM}</a>
             </li>
             <li>
-              <span className="k">{lang === "tr" ? "Şehir" : lang === "en" ? "Cities" : "Qytetet"}</span>
+              <Icon name="pin" size={26} />
               <span style={{ fontSize: 19 }}>{aboutPage.cities[lang]}</span>
             </li>
           </ul>

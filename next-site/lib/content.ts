@@ -284,9 +284,9 @@ export const home = {
 };
 
 export const servicesPage = {
-  eyebrow: t("Hizmetler", "Services", "Shërbimet"),
-  titleA: t("Ne", "What we", "Çfarë"),
-  titleB: t("yapıyoruz.", "make.", "bëjmë."),
+  eyebrow: t("Neler yapıyoruz?", "What we do", "Çfarë bëjmë"),
+  titleA: t("Hizmetlerimiz", "Our services", "Shërbimet tona"),
+  titleB: t("", "", ""),
   intro: t(
     "Dört hizmet, aynı masadan. Birini ya da hepsini alabilirsiniz. Fiyatı işin kapsamına göre birlikte netleştiririz.",
     "Four services from one desk. Take one or all of them. We agree on the price together, once we know the scope.",
@@ -303,9 +303,9 @@ export const servicesPage = {
 };
 
 export const workPage = {
-  eyebrow: t("İşlerimiz", "Work", "Punët tona"),
-  titleA: t("Gerçek", "Real", "Projekte"),
-  titleB: t("projeler.", "projects.", "të vërteta."),
+  eyebrow: t("Portföy", "Portfolio", "Portofoli"),
+  titleA: t("Projelerimiz", "Our projects", "Projektet tona"),
+  titleB: t("", "", ""),
   intro: t(
     "Üç canlı proje. Her biri kendi kimliğinde, kendi renklerinde.",
     "Three live projects. Each one in its own identity and its own colours.",
@@ -515,12 +515,17 @@ export const aboutPage = {
     "Klientët punojnë drejtpërdrejt me të dy themeluesit. Jemi në Prishtinë dhe Stamboll, dhe i drejtojmë projektet ndërkombëtare në distancë.",
   ),
   cities: t("Priştine · İstanbul", "Prishtina · Istanbul", "Prishtinë · Stamboll"),
+  facts: [
+    { n: "2", l: t("Kurucu ortak", "Co-founders", "Bashkëthemelues") },
+    { n: "2", l: t("Şehir: Priştine ve İstanbul", "Cities: Prishtina and Istanbul", "Qytete: Prishtinë dhe Stamboll") },
+    { n: "3", l: t("Çalışma dili: TR, EN, SQ", "Working languages: TR, EN, SQ", "Gjuhë pune: TR, EN, SQ") },
+  ],
 };
 
 export const processPage = {
-  eyebrow: t("Süreç", "Process", "Procesi"),
-  titleA: t("Nasıl", "How we", "Si"),
-  titleB: t("çalışıyoruz.", "work.", "punojmë."),
+  eyebrow: t("Nasıl çalışıyoruz?", "How we work", "Si punojmë"),
+  titleA: t("Süreç", "Process", "Procesi"),
+  titleB: t("", "", ""),
   intro: t(
     "Dört aşama, her biri bir sonrakine bağlı. Süreler kapsama göre değişir.",
     "Four stages, each leading into the next. Timing depends on scope.",
