@@ -33,9 +33,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             </svg>
             <h1>
               <span className="line"><span>{home.h1a[lang]}</span></span>
+              <span className="line"><span>{home.h1b[lang]}</span></span>
               <span className="line">
                 <span>
-                  {home.h1b[lang]}{" "}
                   <span className="psst">
                     {home.h1c[lang]}
                     <svg viewBox="0 0 200 18" preserveAspectRatio="none" aria-hidden="true" fill="none">

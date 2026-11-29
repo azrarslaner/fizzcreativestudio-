@@ -20,7 +20,7 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
       <section className="page-head">
         <div className="wrap">
           <p className="eyebrow">{workPage.eyebrow[lang]}</p>
-          <h1 className="m-title">
+          <h1 className="m-title long wide">
             {workPage.titleA[lang]}
             <span className="dotc">.</span>
           </h1>

@@ -23,7 +23,7 @@ export default async function ProcessPage({ params }: { params: Promise<{ lang: 
         <div className="wrap m-head-grid">
           <div>
             <p className="eyebrow">{p.eyebrow[lang]}</p>
-            <h1 className="m-title">
+            <h1 className="m-title long wide">
               {p.titleA[lang]}
               <span className="dotc">.</span>
             </h1>

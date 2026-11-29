@@ -221,10 +221,14 @@ export const faq = [
 ];
 
 export const home = {
-  h1a: t("Markanıza", "Your brand,", "Brendit tuaj"),
-  h1b: t("o hakiki", "the real", "i duhet"),
-  h1c: t("psst.", "psst.", "psst."),
-  sub: t("Psikoloji ve kod aynı masada.", "Psychology and code at the same desk.", "Psikologjia dhe kodi në të njëjtën tavolinë."),
+  h1a: t("Markalaşma,", "Branding,", "Brendim,"),
+  h1b: t("sosyal medya ve", "social media and", "rrjete sociale dhe"),
+  h1c: t("web tasarım.", "web design.", "dizajn web."),
+  sub: t(
+    "Priştine ve İstanbul'da psikolojiyi ve kodu aynı masada buluşturan yaratıcı stüdyo.",
+    "A creative studio in Prishtina and Istanbul where psychology and code share one desk.",
+    "Studio krijuese në Prishtinë dhe Stamboll ku psikologjia dhe kodi ndajnë një tavolinë.",
+  ),
   btnWork: t("İşlerimizi İnceleyin", "See our work", "Shihni punët tona"),
   collageAlt: t(
     "Göktuğ ve Azra, güneş gözlüklü siyah-beyaz bir portre kolajında; yanlarında beyin çizimi, kod simgesi ve turuncu bir daire.",
@@ -239,14 +243,14 @@ export const home = {
   marqueePause: t("Bandı durdur", "Pause ticker", "Ndalo shiritin"),
   marqueePlay: t("Bandı oynat", "Play ticker", "Luaj shiritin"),
   workEyebrow: t("Seçili işlerimiz", "Selected work", "Punë të zgjedhura"),
-  workA: t("Öne çıkan", "Featured", "Punët"),
-  workB: t("işlerimiz.", "work.", "e zgjedhura."),
+  workA: t("Seçili marka ve web", "Selected brand and web", "Projekte të zgjedhura"),
+  workB: t("projelerimiz.", "projects.", "brendi dhe web."),
   prev: t("Önceki proje", "Previous project", "Projekti i mëparshëm"),
   next: t("Sonraki proje", "Next project", "Projekti tjetër"),
   carousel: t("Öne çıkan projeler", "Featured projects", "Projektet kryesore"),
   servicesEyebrow: t("Ne yapıyoruz", "What we do", "Çfarë bëjmë"),
-  servicesA: t("Dört iş,", "Four jobs,", "Katër punë,"),
-  servicesB: t("iki kişi.", "two people.", "dy veta."),
+  servicesA: t("Markalaşma, sosyal medya,", "Branding, social media,", "Brendim, rrjete sociale,"),
+  servicesB: t("web ve growth hizmetleri.", "web and growth services.", "web dhe shërbime growth."),
   servicesIntro: t(
     "Markalaşma, sosyal medya, web ve growth. Hepsini bir arada alabilir ya da yalnızca birini seçebilirsiniz.",
     "Branding, social media, web and growth. Take all four, or pick one.",
@@ -254,8 +258,8 @@ export const home = {
   ),
   servicesLink: t("Hizmetlerin tamamı", "All services", "Të gjitha shërbimet"),
   studioEyebrow: t("Stüdyo", "The studio", "Studioja"),
-  studioA: t("Psikoloji ve kod", "Psychology and code", "Psikologjia dhe kodi"),
-  studioB: t("aynı masada.", "at the same desk.", "në një tavolinë."),
+  studioA: t("Psikoloji ve kodla çalışan", "A creative studio run on", "Studio krijuese që punon me"),
+  studioB: t("yaratıcı stüdyo.", "psychology and code.", "psikologji dhe kod."),
   studioP1: t(
     "Göktuğ insanların neden bir markayı seçtiğini bilir. Azra seçilen yeri kurar. İkisi bir araya gelince strateji ile uygulama arasında kopukluk kalmaz.",
     "Göktuğ knows why people choose a brand. Azra builds the place where they choose it. Put together, there is no gap between the idea and the thing that ships.",
@@ -268,14 +272,14 @@ export const home = {
   ),
   studioLink: t("Bizi tanıyın", "Meet the founders", "Njihuni me ne"),
   processEyebrow: t("Süreç", "Process", "Procesi"),
-  processA: t("Nasıl", "How we", "Si"),
-  processB: t("çalışıyoruz.", "work.", "punojmë."),
+  processA: t("Marka ve web projelerinde", "How we run brand and web", "Si i drejtojmë projektet e"),
+  processB: t("çalışma sürecimiz.", "projects.", "brendit dhe web."),
   processLink: t("Süreci ayrıntılı gör", "See the full process", "Shiko procesin e plotë"),
   faqEyebrow: t("SSS", "FAQ", "Pyetje"),
-  faqA: t("Merak", "Good", "Pyetje"),
-  faqB: t("edilenler.", "questions.", "të shpeshta."),
-  ctaA: t("Bir yeriniz var,", "Got a place", "Keni një vend,"),
-  ctaB: t("herkes bilsin.", "people should know?", "le ta dinë të gjithë."),
+  faqA: t("Sık sorulan", "Frequently asked", "Pyetje"),
+  faqB: t("sorular.", "questions.", "të shpeshta."),
+  ctaA: t("Projeniz için", "Tell us about", "Na tregoni për"),
+  ctaB: t("bizimle konuşun.", "your project.", "projektin tuaj."),
   ctaText: t(
     "İşletmenizi, şehrinizi ve henüz yürümeyen şeyi yazın. Bir iş gününde dürüst bir ilk fikirle dönelim.",
     "Tell us about your business, your city and what is not working yet. We come back within one working day with an honest first idea.",
@@ -285,7 +289,7 @@ export const home = {
 
 export const servicesPage = {
   eyebrow: t("Neler yapıyoruz?", "What we do", "Çfarë bëjmë"),
-  titleA: t("Hizmetlerimiz", "Our services", "Shërbimet tona"),
+  titleA: t("Markalaşma, sosyal medya, web tasarım ve growth hizmetleri", "Branding, social media, web design and growth services", "Shërbime brendimi, rrjetesh sociale, dizajni web dhe growth"),
   titleB: t("", "", ""),
   intro: t(
     "Dört hizmet, aynı masadan. Birini ya da hepsini alabilirsiniz. Fiyatı işin kapsamına göre birlikte netleştiririz.",
@@ -304,7 +308,7 @@ export const servicesPage = {
 
 export const workPage = {
   eyebrow: t("Portföy", "Portfolio", "Portofoli"),
-  titleA: t("Projelerimiz", "Our projects", "Projektet tona"),
+  titleA: t("Markalaşma, web tasarım ve sosyal medya projelerimiz", "Our branding, web design and social media projects", "Projektet tona të brendimit, dizajnit web dhe rrjeteve sociale"),
   titleB: t("", "", ""),
   intro: t(
     "Üç canlı proje. Her biri kendi kimliğinde, kendi renklerinde.",
@@ -334,6 +338,7 @@ export type ServiceKey = "branding" | "social" | "web" | "growth";
 export const projects = [
   {
     slug: "beim-agency",
+    h1: t("BEIM Agency: web sitesi, lansman ve sosyal medya", "BEIM Agency: website, launch and social media", "BEIM Agency: faqe, lansim dhe rrjete sociale"),
     name: "BEIM Agency",
     url: "https://beimagency.com",
     services: ["social", "web"] as ServiceKey[],
@@ -367,6 +372,7 @@ export const projects = [
   },
   {
     slug: "tayga-pets",
+    h1: t("Tayga Pets: nakışlı köpek kıyafetleri için e-ticaret sitesi", "Tayga Pets: e-commerce site for embroidered dog clothing", "Tayga Pets: dyqan online për veshje të qëndisura për qen"),
     name: "Tayga Pets",
     url: "https://taygapets.com",
     services: ["social", "web"] as ServiceKey[],
@@ -401,6 +407,7 @@ export const projects = [
   },
   {
     slug: "mbreti-i-flokut",
+    h1: t("Mbreti i Flokut: saç ekimi kliniği için kimlik, web sitesi ve CRM", "Mbreti i Flokut: identity, website and CRM for a hair transplant clinic", "Mbreti i Flokut: identitet, faqe dhe CRM për klinikë transplanti flokësh"),
     name: "Mbreti i Flokut",
     url: "https://mbretiiflokut.com",
     services: ["branding", "social", "web", "growth"] as ServiceKey[],
@@ -463,8 +470,8 @@ export const projects = [
 
 export const aboutPage = {
   eyebrow: t("Hakkımızda", "About", "Rreth nesh"),
-  titleA: t("Psikoloji ve kod", "Psychology and code", "Psikologjia dhe kodi"),
-  titleB: t("aynı masada.", "at the same desk.", "në një tavolinë."),
+  titleA: t("Priştine ve İstanbul'da", "A creative studio in", "Studio krijuese në"),
+  titleB: t("yaratıcı stüdyo.", "Prishtina and Istanbul.", "Prishtinë dhe Stamboll."),
   intro: t(
     "Fizz., iki kurucunun işlettiği küçük bir yaratıcı stüdyo. Birimiz insanların neden seçtiğini, diğerimiz seçtikleri yeri nasıl kuracağımızı düşünüyor.",
     "Fizz. is a small creative studio run by two founders. One of us thinks about why people choose, the other about how to build the place where they do.",
@@ -524,7 +531,7 @@ export const aboutPage = {
 
 export const processPage = {
   eyebrow: t("Nasıl çalışıyoruz?", "How we work", "Si punojmë"),
-  titleA: t("Süreç", "Process", "Procesi"),
+  titleA: t("Marka ve web projelerinde çalışma sürecimiz", "How we run brand and web design projects", "Si i drejtojmë projektet e brendit dhe dizajnit web"),
   titleB: t("", "", ""),
   intro: t(
     "Dört aşama, her biri bir sonrakine bağlı. Süreler kapsama göre değişir.",
@@ -542,8 +549,8 @@ export const processPage = {
 
 export const contactPage = {
   eyebrow: t("İletişim", "Contact", "Kontakti"),
-  titleA: t("Birlikte bir şeyler", "Let's make", "Të bëjmë diçka"),
-  titleB: t("üretelim.", "something together.", "bashkë."),
+  titleA: t("Marka, web veya sosyal medya projeniz için", "Contact us about your", "Na kontaktoni për"),
+  titleB: t("bizimle iletişime geçin.", "brand, web or social media project.", "projektin tuaj të brendit, web ose rrjeteve."),
   text: t(
     "İşletmenizi, şehrinizi ve henüz yürümeyen şeyi yazın. Bir iş günü içinde dürüst bir ilk fikirle dönelim. Türkçe, İngilizce veya Arnavutça yazabilirsiniz.",
     "Tell us about your business, your city and what is not working yet. We will answer within one working day with an honest first idea. Write in Turkish, English or Albanian.",
@@ -650,9 +657,9 @@ export const privacyPage = {
 export const seo = {
   home: {
     title: t(
-      "Fizz. Creative Studio | Markalaşma, sosyal medya, web tasarım ve growth",
-      "Fizz. Creative Studio | Branding, social media, web design and growth",
-      "Fizz. Creative Studio | Brendim, rrjete sociale, dizajn web dhe growth",
+      "Markalaşma, Sosyal Medya ve Web Tasarım | Priştine ve İstanbul | Fizz.",
+      "Branding, Social Media and Web Design | Prishtina and Istanbul | Fizz.",
+      "Brendim, Rrjete Sociale dhe Dizajn Web | Prishtinë dhe Stamboll | Fizz.",
     ),
     desc: t(
       "Priştine ve İstanbul'da markalaşma, sosyal medya, web tasarım ve growth hizmetleri veren iki kurucunun yaratıcı stüdyosu. Psikoloji ve kod aynı masada.",
@@ -661,7 +668,7 @@ export const seo = {
     ),
   },
   about: {
-    title: t("Hakkımızda | Fizz. Creative Studio", "About | Fizz. Creative Studio", "Rreth nesh | Fizz. Creative Studio"),
+    title: t("Hakkımızda: Priştine ve İstanbul'da Yaratıcı Stüdyo | Fizz.", "About: Creative Studio in Prishtina and Istanbul | Fizz.", "Rreth nesh: Studio krijuese në Prishtinë dhe Stamboll | Fizz."),
     desc: t(
       "Göktuğ Marangoz (psikolog) ve Azra Arslaner (yazılım geliştirici) tarafından kurulan Fizz., strateji ile web ve yazılımı aynı masada buluşturur.",
       "Fizz. is run by Göktuğ Marangoz (psychologist) and Azra Arslaner (software developer), bringing strategy and software to the same table.",
@@ -669,7 +676,7 @@ export const seo = {
     ),
   },
   services: {
-    title: t("Hizmetler | Fizz. Creative Studio", "Services | Fizz. Creative Studio", "Shërbimet | Fizz. Creative Studio"),
+    title: t("Markalaşma, Sosyal Medya, Web Tasarım ve Growth Hizmetleri | Fizz.", "Branding, Social Media, Web Design and Growth Services | Fizz.", "Shërbime Brendimi, Rrjetesh Sociale, Dizajni Web dhe Growth | Fizz."),
     desc: t(
       "Markalaşma, sosyal medya, web tasarım ve growth: logo, içerik planı, web sitesi, Meta ve Google reklamları, yerel SEO.",
       "Branding, social media, web design and growth: logos, content plans, websites, Meta and Google ads, local SEO.",
@@ -677,7 +684,7 @@ export const seo = {
     ),
   },
   work: {
-    title: t("İşlerimiz | Fizz. Creative Studio", "Work | Fizz. Creative Studio", "Punët tona | Fizz. Creative Studio"),
+    title: t("Projelerimiz: Marka, Web Tasarım ve Sosyal Medya İşleri | Fizz.", "Projects: Branding, Web Design and Social Media Work | Fizz.", "Projektet: Brendim, Dizajn Web dhe Rrjete Sociale | Fizz."),
     desc: t(
       "BEIM Agency, Tayga Pets ve Mbreti i Flokut için yaptığımız marka, web ve sosyal medya işleri.",
       "Brand, web and social media work for BEIM Agency, Tayga Pets and Mbreti i Flokut.",
@@ -685,7 +692,7 @@ export const seo = {
     ),
   },
   process: {
-    title: t("Süreç | Fizz. Creative Studio", "Process | Fizz. Creative Studio", "Procesi | Fizz. Creative Studio"),
+    title: t("Çalışma Süreci: Marka ve Web Projeleri Nasıl İlerler | Fizz.", "Our Process: How Brand and Web Projects Run | Fizz.", "Procesi i punës: si ecin projektet e brendit dhe web | Fizz."),
     desc: t(
       "Dinle, planla, üret, büyüt. Fizz. ile çalışmanın dört aşaması ve tipik süreler.",
       "Listen, plan, make, grow. The four stages of working with Fizz. and typical timelines.",
@@ -693,7 +700,7 @@ export const seo = {
     ),
   },
   contact: {
-    title: t("İletişim | Fizz. Creative Studio", "Contact | Fizz. Creative Studio", "Kontakti | Fizz. Creative Studio"),
+    title: t("İletişim: Marka, Web ve Sosyal Medya Projeniz İçin | Fizz.", "Contact Fizz. About Your Brand, Web or Social Media Project", "Kontakti: projekti juaj i brendit, web ose rrjeteve sociale | Fizz."),
     desc: t(
       "Fizz. ile iletişime geçin. Bir iş günü içinde dürüst bir ilk fikirle dönüyoruz.",
       "Get in touch with Fizz. We reply within one working day with an honest first idea.",

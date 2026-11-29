@@ -21,7 +21,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
       <div className="wrap contact-grid">
         <div>
           <p className="eyebrow">{lang === "tr" ? "Bizimle iletişime geçin" : lang === "en" ? "Get in touch" : "Lidhuni me ne"}</p>
-          <h1 className="m-title it-title contact-title">
+          <h1 className="m-title long it-title contact-title">
             {c.titleA[lang]} <span className="it">{c.titleB[lang]}</span>
           </h1>
           <p className="lead">{c.text[lang]}</p>

@@ -26,7 +26,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         <div className="wrap m-head-grid">
           <div>
             <p className="eyebrow">{sp.eyebrow[lang]}</p>
-            <h1 className="m-title">
+            <h1 className="m-title long wide">
               {sp.titleA[lang]}
               <span className="dotc">.</span>
             </h1>

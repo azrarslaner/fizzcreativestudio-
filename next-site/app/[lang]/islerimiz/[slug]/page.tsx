@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   const { lang, slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!isLang(lang) || !p) return {};
-  return buildMetadata(lang, `${PATHS.work}/${slug}`, t(`${p.name} | Fizz. Creative Studio`, `${p.name} | Fizz. Creative Studio`, `${p.name} | Fizz. Creative Studio`), p.short);
+  return buildMetadata(lang, `${PATHS.work}/${slug}`, t(`${p.h1.tr} | Fizz.`, `${p.h1.en} | Fizz.`, `${p.h1.sq} | Fizz.`), p.short);
 }
 
 export default async function CasePage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
@@ -39,7 +39,7 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
           </p>
           <div className="case-hero-grid" style={{ marginTop: 28 }}>
             <div>
-              <h1>{p.name}.</h1>
+              <h1 style={{ fontSize: "clamp(36px, 4.6vw, 70px)", lineHeight: 1.04, maxWidth: "20ch" }}>{p.h1[lang]}.</h1>
               <p className="kind">{p.kind[lang]} · {p.meta[lang]}</p>
               <p style={{ marginTop: 28 }}>
                 <a className="btn" href={p.url} target="_blank" rel="noopener noreferrer" style={{ background: p.theme.accent, borderColor: p.theme.accent, color: "#16232B" }}>

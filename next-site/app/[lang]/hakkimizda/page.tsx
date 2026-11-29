@@ -21,7 +21,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <div className="wrap about-hero-grid">
           <div className="about-copy">
             <p className="eyebrow">{a.eyebrow[lang]}</p>
-            <h1 className="m-title it-title">
+            <h1 className="m-title long it-title">
               {a.titleA[lang]} <span className="it">{a.titleB[lang]}</span>
             </h1>
             <p className="lead" style={{ marginTop: 22 }}>{a.intro[lang]}</p>

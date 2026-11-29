@@ -40,6 +40,8 @@ const orgLd = {
   email: EMAIL,
   sameAs: [INSTAGRAM_URL],
   slogan: "Make it fizz.",
+  description: "Creative studio in Prishtina and Istanbul: branding, social media, web design and growth.",
+  makesOffer: ["Branding", "Social media", "Web design", "Growth"].map((n) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: n } })),
   founder: [
     { "@type": "Person", name: "Göktuğ Marangoz", jobTitle: "Co-founder, Psychologist" },
     { "@type": "Person", name: "Azra Arslaner", jobTitle: "Co-founder, Software developer" },
