@@ -36,7 +36,7 @@ export const common = {
     studio: t("Stüdyo", "Studio", "Studio"),
     find: t("Bizi bulun", "Find us", "Na gjeni"),
     cities: t("Şehirler", "Cities", "Qytetet"),
-    cityList: t("Priştine, Kosova\nİstanbul, Türkiye", "Prishtina, Kosovo\nIstanbul, Türkiye", "Prishtinë, Kosovë\nStamboll, Turqi"),
+    cityList: t("Priştine, Kosova\nİstanbul, Türkiye\nSakarya, Türkiye", "Prishtina, Kosovo\nIstanbul, Türkiye\nSakarya, Türkiye", "Prishtinë, Kosovë\nStamboll, Turqi\nSakarya, Turqi"),
     privacy: t("Gizlilik", "Privacy", "Privatësia"),
     email: t("E-posta", "Email", "Email"),
     rights: t("© 2026 Fizz. Creative Studio", "© 2026 Fizz. Creative Studio", "© 2026 Fizz. Creative Studio"),
@@ -213,9 +213,9 @@ export const faq = [
   {
     q: t("Kimlerle çalışıyorsunuz?", "Who do you work with?", "Me kë punoni?"),
     a: t(
-      "İnsanların kapısından girdiği işletmelerle: kafe, restoran, klinik, güzellik salonu, butik. Priştine, İstanbul ve uzaktan başka şehirlerle.",
-      "Businesses people walk into: cafés, restaurants, clinics, beauty salons, boutiques. In Prishtina, Istanbul and remotely elsewhere.",
-      "Me biznese ku njerëzit hyjnë: kafene, restorante, klinika, salone, butikë. Në Prishtinë, Stamboll dhe në distancë kudo tjetër.",
+      "İnsanların kapısından girdiği işletmelerle: kafe, restoran, klinik, güzellik salonu, butik. Priştine, İstanbul, Sakarya ve uzaktan başka şehirlerle.",
+      "Businesses people walk into: cafés, restaurants, clinics, beauty salons, boutiques. In Prishtina, Istanbul, Sakarya and remotely elsewhere.",
+      "Me biznese ku njerëzit hyjnë: kafene, restorante, klinika, salone, butikë. Në Prishtinë, Stamboll, Sakarya dhe në distancë kudo tjetër.",
     ),
   },
 ];
@@ -225,9 +225,9 @@ export const home = {
   h1b: t("sosyal medya ve", "social media and", "rrjete sociale dhe"),
   h1c: t("web tasarım.", "web design.", "dizajn web."),
   sub: t(
-    "Priştine ve İstanbul'da psikolojiyi ve kodu aynı masada buluşturan yaratıcı stüdyo.",
-    "A creative studio in Prishtina and Istanbul where psychology and code share one desk.",
-    "Studio krijuese në Prishtinë dhe Stamboll ku psikologjia dhe kodi ndajnë një tavolinë.",
+    "Priştine, İstanbul ve Sakarya'da psikolojiyi ve kodu aynı masada buluşturan yaratıcı stüdyo.",
+    "A creative studio in Prishtina, Istanbul and Sakarya where psychology and code share one desk.",
+    "Studio krijuese në Prishtinë, Stamboll dhe Sakarya ku psikologjia dhe kodi ndajnë një tavolinë.",
   ),
   btnWork: t("İşlerimizi İnceleyin", "See our work", "Shihni punët tona"),
   collageAlt: t(
@@ -371,41 +371,6 @@ export const projects = [
     theme: { bg: "#1b1030", ink: "#f4f1f8", accent: "#8a3ffc" },
   },
   {
-    slug: "tayga-pets",
-    h1: t("Tayga Pets: nakışlı köpek kıyafetleri için e-ticaret sitesi", "Tayga Pets: e-commerce site for embroidered dog clothing", "Tayga Pets: dyqan online për veshje të qëndisura për qen"),
-    name: "Tayga Pets",
-    url: "https://taygapets.com",
-    services: ["social", "web"] as ServiceKey[],
-    kind: t("Köpekler için nakışlı sweatshirtler", "Embroidered sweatshirts for dogs", "Duks të qëndisura për qen"),
-    short: t(
-      "Köpekler için nakışlı sweatshirtler. Çekim, reels ve yeni e-ticaret sitesi.",
-      "Embroidered sweatshirts for dogs. Shoot, reels and a new e-commerce site.",
-      "Duks të qëndisura për qen. Xhirim, reels dhe një dyqan online i ri.",
-    ),
-    meta: t("İstanbul · Web, sosyal medya", "Istanbul · Web, social", "Stamboll · Web, rrjete sociale"),
-    brief: t(
-      "Tayga Pets, İstanbul'da köpekler için nakışlı sweatshirt üretiyor. Her şey Mars adında bir Cavalier ile başladı. Koleksiyonu çektik, reels'leri kurguladık ve lansmanı onun etrafında kurduk.",
-      "Tayga Pets makes embroidered sweatshirts for dogs in Istanbul. It all started with one Cavalier called Mars. We shot the collection, cut the reels and built the launch around him.",
-      "Tayga Pets prodhon duks të qëndisura për qen në Stamboll. Gjithçka nisi me një Cavalier me emrin Mars. Xhiruam koleksionin, montuam reels dhe e ndërtuam lansimin rreth tij.",
-    ),
-    delivered: tl(
-      ["Çekim", "Reels", "Lansman", "Sosyal medya", "Yeni e-ticaret sitesi"],
-      ["Photo shoot", "Reels", "Launch", "Social media", "New e-commerce site"],
-      ["Xhirim", "Reels", "Lansim", "Rrjete sociale", "Dyqan online i ri"],
-    ),
-    specialTitle: t("Beden bulucu.", "A built-in size finder.", "Gjetës i masës."),
-    special: t(
-      "Ürün sayfasında bir beden bulucu var. Köpeğin ölçüsünü giren kişi doğru bedeni görüyor.",
-      "Product pages have a size finder. Enter your dog's measurements and the right size shows up.",
-      "Faqet e produkteve kanë një gjetës mase. Fusni përmasat e qenit dhe del masa e duhur.",
-    ),
-    shots: [
-      { src: "/assets/projects/tayga-home.png", w: 1437, h: 826, alt: t("Tayga Pets ana sayfa", "Tayga Pets home page", "Ballina e Tayga Pets") },
-      { src: "/assets/projects/tayga-collection.png", w: 1350, h: 727, alt: t("Tayga Pets yeni ürünler", "Tayga Pets new products", "Produktet e reja të Tayga Pets") },
-    ],
-    theme: { bg: "#17424f", ink: "#fbf6ee", accent: "#e8602c" },
-  },
-  {
     slug: "mbreti-i-flokut",
     h1: t("Mbreti i Flokut: saç ekimi kliniği için kimlik, web sitesi ve CRM", "Mbreti i Flokut: identity, website and CRM for a hair transplant clinic", "Mbreti i Flokut: identitet, faqe dhe CRM për klinikë transplanti flokësh"),
     name: "Mbreti i Flokut",
@@ -466,12 +431,48 @@ export const projects = [
     ],
     theme: { bg: "#0b241b", ink: "#f3ecdc", accent: "#c5a15a" },
   },
+
+  {
+    slug: "tayga-pets",
+    h1: t("Tayga Pets: nakışlı köpek kıyafetleri için e-ticaret sitesi", "Tayga Pets: e-commerce site for embroidered dog clothing", "Tayga Pets: dyqan online për veshje të qëndisura për qen"),
+    name: "Tayga Pets",
+    url: "https://taygapets.com",
+    services: ["social", "web", "growth"] as ServiceKey[],
+    kind: t("Köpekler için nakışlı sweatshirtler", "Embroidered sweatshirts for dogs", "Duks të qëndisura për qen"),
+    short: t(
+      "Köpekler için nakışlı sweatshirtler. Çekim, reels ve yeni e-ticaret sitesi.",
+      "Embroidered sweatshirts for dogs. Shoot, reels and a new e-commerce site.",
+      "Duks të qëndisura për qen. Xhirim, reels dhe një dyqan online i ri.",
+    ),
+    meta: t("İstanbul · Web, sosyal medya, growth", "Istanbul · Web, social, growth", "Stamboll · Web, rrjete sociale, growth"),
+    brief: t(
+      "Tayga Pets, İstanbul'da köpekler için nakışlı sweatshirt üretiyor. Her şey Mars adında bir Cavalier ile başladı. Koleksiyonu çektik, reels'leri kurguladık ve lansmanı onun etrafında kurduk.",
+      "Tayga Pets makes embroidered sweatshirts for dogs in Istanbul. It all started with one Cavalier called Mars. We shot the collection, cut the reels and built the launch around him.",
+      "Tayga Pets prodhon duks të qëndisura për qen në Stamboll. Gjithçka nisi me një Cavalier me emrin Mars. Xhiruam koleksionin, montuam reels dhe e ndërtuam lansimin rreth tij.",
+    ),
+    delivered: tl(
+      ["Çekim", "Reels", "Lansman", "Sosyal medya", "Yeni e-ticaret sitesi", "Growth"],
+      ["Photo shoot", "Reels", "Launch", "Social media", "New e-commerce site", "Growth"],
+      ["Xhirim", "Reels", "Lansim", "Rrjete sociale", "Dyqan online i ri", "Growth"],
+    ),
+    specialTitle: t("Beden bulucu.", "A built-in size finder.", "Gjetës i masës."),
+    special: t(
+      "Ürün sayfasında bir beden bulucu var. Köpeğin ölçüsünü giren kişi doğru bedeni görüyor.",
+      "Product pages have a size finder. Enter your dog's measurements and the right size shows up.",
+      "Faqet e produkteve kanë një gjetës mase. Fusni përmasat e qenit dhe del masa e duhur.",
+    ),
+    shots: [
+      { src: "/assets/projects/tayga-home.png", w: 1437, h: 826, alt: t("Tayga Pets ana sayfa", "Tayga Pets home page", "Ballina e Tayga Pets") },
+      { src: "/assets/projects/tayga-collection.png", w: 1350, h: 727, alt: t("Tayga Pets yeni ürünler", "Tayga Pets new products", "Produktet e reja të Tayga Pets") },
+    ],
+    theme: { bg: "#17424f", ink: "#fbf6ee", accent: "#e8602c" },
+  },
 ] as const;
 
 export const aboutPage = {
   eyebrow: t("Hakkımızda", "About", "Rreth nesh"),
-  titleA: t("Priştine ve İstanbul'da", "A creative studio in", "Studio krijuese në"),
-  titleB: t("yaratıcı stüdyo.", "Prishtina and Istanbul.", "Prishtinë dhe Stamboll."),
+  titleA: t("Priştine, İstanbul ve Sakarya'da", "A creative studio in", "Studio krijuese në"),
+  titleB: t("yaratıcı stüdyo.", "Prishtina, Istanbul and Sakarya.", "Prishtinë, Stamboll dhe Sakarya."),
   intro: t(
     "Fizz., iki kurucunun işlettiği küçük bir yaratıcı stüdyo. Birimiz insanların neden seçtiğini, diğerimiz seçtikleri yeri nasıl kuracağımızı düşünüyor.",
     "Fizz. is a small creative studio run by two founders. One of us thinks about why people choose, the other about how to build the place where they do.",
@@ -517,14 +518,14 @@ export const aboutPage = {
     "Në shumë projekte strategjia mbetet diku dhe ndërtimi diku tjetër. Te ne të dyja zgjidhen në të njëjtën bisedë. Göktuğ mendon për çastin kur vendos klienti, Azra për ekranin ku ndodh.",
   ),
   howP2: t(
-    "Müşterilerimiz iki kurucuyla doğrudan çalışır. Priştine ve İstanbul'dayız, yurt dışındaki işleri uzaktan yürütüyoruz.",
-    "Clients work directly with both founders. We are in Prishtina and Istanbul, and run international projects remotely.",
-    "Klientët punojnë drejtpërdrejt me të dy themeluesit. Jemi në Prishtinë dhe Stamboll, dhe i drejtojmë projektet ndërkombëtare në distancë.",
+    "Müşterilerimiz iki kurucuyla doğrudan çalışır. Priştine, İstanbul ve Sakarya'dayız, yurt dışındaki işleri uzaktan yürütüyoruz.",
+    "Clients work directly with both founders. We are in Prishtina, Istanbul and Sakarya, and run international projects remotely.",
+    "Klientët punojnë drejtpërdrejt me të dy themeluesit. Jemi në Prishtinë, Stamboll dhe Sakarya, dhe i drejtojmë projektet ndërkombëtare në distancë.",
   ),
-  cities: t("Priştine · İstanbul", "Prishtina · Istanbul", "Prishtinë · Stamboll"),
+  cities: t("Priştine · İstanbul · Sakarya", "Prishtina · Istanbul · Sakarya", "Prishtinë · Stamboll · Sakarya"),
   facts: [
     { n: "2", l: t("Kurucu ortak", "Co-founders", "Bashkëthemelues") },
-    { n: "2", l: t("Şehir: Priştine ve İstanbul", "Cities: Prishtina and Istanbul", "Qytete: Prishtinë dhe Stamboll") },
+    { n: "3", l: t("Şehir: Priştine, İstanbul ve Sakarya", "Cities: Prishtina, Istanbul and Sakarya", "Qytete: Prishtinë, Stamboll dhe Sakarya") },
     { n: "3", l: t("Çalışma dili: TR, EN, SQ", "Working languages: TR, EN, SQ", "Gjuhë pune: TR, EN, SQ") },
   ],
 };
@@ -614,9 +615,9 @@ export const privacyPage = {
     {
       h: t("Kimiz", "Who we are", "Kush jemi"),
       p: t(
-        "Fizz. Creative Studio, Priştine ve İstanbul'da çalışan bir yaratıcı stüdyodur. Bize fizzcreativestudio@gmail.com adresinden ulaşabilirsiniz.",
-        "Fizz. Creative Studio is a creative studio working in Prishtina and Istanbul. You can reach us at fizzcreativestudio@gmail.com.",
-        "Fizz. Creative Studio është një studio krijuese që punon në Prishtinë dhe Stamboll. Na gjeni te fizzcreativestudio@gmail.com.",
+        "Fizz. Creative Studio, Priştine, İstanbul ve Sakarya'da çalışan bir yaratıcı stüdyodur. Bize fizzcreativestudio@gmail.com adresinden ulaşabilirsiniz.",
+        "Fizz. Creative Studio is a creative studio working in Prishtina, Istanbul and Sakarya. You can reach us at fizzcreativestudio@gmail.com.",
+        "Fizz. Creative Studio është një studio krijuese që punon në Prishtinë, Stamboll dhe Sakarya. Na gjeni te fizzcreativestudio@gmail.com.",
       ),
     },
     {
@@ -657,18 +658,18 @@ export const privacyPage = {
 export const seo = {
   home: {
     title: t(
-      "Markalaşma, Sosyal Medya ve Web Tasarım | Priştine ve İstanbul | Fizz.",
-      "Branding, Social Media and Web Design | Prishtina and Istanbul | Fizz.",
-      "Brendim, Rrjete Sociale dhe Dizajn Web | Prishtinë dhe Stamboll | Fizz.",
+      "Markalaşma, Sosyal Medya ve Web Tasarım | Priştine, İstanbul ve Sakarya | Fizz.",
+      "Branding, Social Media and Web Design | Prishtina, Istanbul and Sakarya | Fizz.",
+      "Brendim, Rrjete Sociale dhe Dizajn Web | Prishtinë, Stamboll dhe Sakarya | Fizz.",
     ),
     desc: t(
-      "Priştine ve İstanbul'da markalaşma, sosyal medya, web tasarım ve growth hizmetleri veren iki kurucunun yaratıcı stüdyosu. Psikoloji ve kod aynı masada.",
-      "A two-founder creative studio in Prishtina and Istanbul doing branding, social media, web design and growth. Psychology and code at the same desk.",
-      "Studio krijuese me dy themelues në Prishtinë dhe Stamboll: brendim, rrjete sociale, dizajn web dhe growth. Psikologjia dhe kodi në një tavolinë.",
+      "Priştine, İstanbul ve Sakarya'da markalaşma, sosyal medya, web tasarım ve growth hizmetleri veren iki kurucunun yaratıcı stüdyosu. Psikoloji ve kod aynı masada.",
+      "A two-founder creative studio in Prishtina, Istanbul and Sakarya doing branding, social media, web design and growth. Psychology and code at the same desk.",
+      "Studio krijuese me dy themelues në Prishtinë, Stamboll dhe Sakarya: brendim, rrjete sociale, dizajn web dhe growth. Psikologjia dhe kodi në një tavolinë.",
     ),
   },
   about: {
-    title: t("Hakkımızda: Priştine ve İstanbul'da Yaratıcı Stüdyo | Fizz.", "About: Creative Studio in Prishtina and Istanbul | Fizz.", "Rreth nesh: Studio krijuese në Prishtinë dhe Stamboll | Fizz."),
+    title: t("Hakkımızda: Priştine, İstanbul ve Sakarya'da Yaratıcı Stüdyo | Fizz.", "About: Creative Studio in Prishtina, Istanbul and Sakarya | Fizz.", "Rreth nesh: Studio krijuese në Prishtinë, Stamboll dhe Sakarya | Fizz."),
     desc: t(
       "Göktuğ Marangoz (psikolog) ve Azra Arslaner (yazılım geliştirici) tarafından kurulan Fizz., strateji ile web ve yazılımı aynı masada buluşturur.",
       "Fizz. is run by Göktuğ Marangoz (psychologist) and Azra Arslaner (software developer), bringing strategy and software to the same table.",

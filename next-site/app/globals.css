@@ -1120,10 +1120,12 @@ button {
   margin-top: clamp(40px, 6vw, 80px);
   font-family: var(--display);
   text-transform: uppercase;
-  font-size: clamp(60px, 14vw, 210px);
+  font-size: clamp(52px, 15.5vw, 236px);
   line-height: 0.9;
   color: var(--cream);
   letter-spacing: 0.005em;
+  text-align: center;
+  white-space: nowrap;
 }
 .fbig .sq {
   display: inline-block;
@@ -2204,7 +2206,7 @@ fieldset.field {
 .work-paper { position: absolute; left: 2.5%; bottom: 34px; width: 120px; transform: rotate(-9deg); z-index: 1; }
 .work-brush { position: absolute; left: calc(var(--pad) - 14px); top: 168px; width: 230px; z-index: 1; opacity: 0.95; }
 section[aria-labelledby="svc-h"], section[aria-labelledby="proc-h"] { position: relative; }
-.svc-paper { position: absolute; right: -44px; top: 150px; width: 250px; transform: rotate(7deg); z-index: 0; }
+.svc-paper { position: absolute; right: -30px; bottom: -14px; width: 150px; transform: rotate(7deg); z-index: 0; }
 section[aria-labelledby="svc-h"] { overflow-x: clip; }
 section[aria-labelledby="svc-h"] > .wrap { position: relative; z-index: 1; }
 .cta-paper { position: absolute; right: -36px; top: -26px; width: 240px; transform: rotate(9deg); z-index: 0; opacity: 0.95; }

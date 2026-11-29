@@ -32,7 +32,7 @@ export default function Footer({ lang }: { lang: Lang }) {
             <p>{f.cityList[lang]}</p>
           </div>
         </div>
-        <p className="fbig" aria-hidden="true">
+        <p className="fbig" aria-hidden="true" lang="en">
           Make it fizz<span className="sq" />
         </p>
         <div className="legal">
