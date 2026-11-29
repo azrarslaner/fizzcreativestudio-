@@ -4,7 +4,8 @@ import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { aboutPage, home, seo } from "@/lib/content";
 import CtaBand from "@/components/CtaBand";
-import { Brush, PaperTear, Sparks, Tape } from "@/components/Art";
+import Icon from "@/components/Icons";
+import { Brush, Gouache, Sparks, Tape } from "@/components/Art";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -39,7 +40,6 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           </div>
           <div className="about-frame">
             <span className="scrap-back" aria-hidden="true" />
-            <span className="about-paper" data-px="0.06" aria-hidden="true"><PaperTear color="sea" variant={0} /></span>
             <Tape className="about-tape t1" />
             <Tape className="about-tape t2" color="coral" />
             <img src="/assets/hero/founders-collage.webp" alt={home.collageAlt[lang]} width={1666} height={944} decoding="async" fetchPriority="high" />
@@ -52,7 +52,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
       </section>
 
       <section className="section people-sec" aria-label={a.eyebrow[lang]}>
-        <span className="people-paper" data-px="0.08" aria-hidden="true"><PaperTear color="butter" variant={1} /></span>
+        <Gouache color="butter" variant={0} className="people-paper" px={0.08}><Icon name="listen" size={64} /></Gouache>
         <div className="wrap people">
           {a.people.map((p) => (
             <article className="person" key={p.name} data-reveal>

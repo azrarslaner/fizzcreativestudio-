@@ -5,7 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { EMAIL, INSTAGRAM, INSTAGRAM_URL, contactPage, aboutPage, seo } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
 import Deco from "@/components/Deco";
-import { HandArrow, PaperTear, Sparks } from "@/components/Art";
+import { Gouache, HandArrow, Sparks } from "@/components/Art";
 import Icon from "@/components/Icons";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -42,7 +42,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
             </li>
           </ul>
           <div className="contact-deco" aria-hidden="true">
-            <span className="cd-paper" data-px="0.06"><PaperTear color="coral" variant={1} /></span>
+            <Gouache color="sea" variant={1} className="cd-paper" px={0.06}><Icon name="mail" size={64} /></Gouache>
             <Deco name="notebook" className="cd-notebook" px={0.05} sizes="(max-width: 700px) 120px, 260px" />
             <HandArrow variant={0} color="ink" className="cd-arrow" />
             <Sparks color="butter" className="cd-sparks" />

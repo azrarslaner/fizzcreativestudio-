@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PATHS, href, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
-import { home, projects, seo, services } from "@/lib/content";
+import { common, home, projects, seo, services } from "@/lib/content";
 import { ArrowUR } from "@/components/Arrow";
 import Marquee from "@/components/Marquee";
 import ProjectCard from "@/components/ProjectCard";
@@ -12,7 +12,8 @@ import Steps from "@/components/Steps";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
 import Deco from "@/components/Deco";
-import { Brush, HandArrow, PaperTear, Sparks } from "@/components/Art";
+import Icon from "@/components/Icons";
+import { Brush, Gouache, HandArrow, Sparks } from "@/components/Art";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -26,8 +27,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <section className="hero">
-        <span className="hero-paper" data-px="0.06" aria-hidden="true"><PaperTear color="sea" variant={1} /></span>
-        <span className="hero-paper hp2" data-px="-0.05" aria-hidden="true"><PaperTear color="butter" variant={2} /></span>
+        <Gouache color="sea" variant={1} className="hero-paper" px={0.06}><span className="g-text">{common.footer.seen}</span></Gouache>
+        <Gouache color="butter" variant={2} className="hero-paper hp2" px={-0.05}><Icon name="branding" size={64} /></Gouache>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <svg className="hero-ticks" viewBox="0 0 54 54" aria-hidden="true" fill="none" strokeLinecap="round" strokeWidth="3">
@@ -69,7 +70,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Marquee items={home.marquee[lang]} pauseLabel={home.marqueePause[lang]} playLabel={home.marqueePlay[lang]} />
 
       <section className="section tight work-sea torn-top torn-bottom" aria-labelledby="work-h">
-        <span className="work-paper" data-px="0.07" aria-hidden="true"><PaperTear color="coral" variant={0} /></span>
+        <Gouache color="coral" variant={0} className="work-paper" px={0.07}><Icon name="social" size={64} /></Gouache>
         <Brush color="butter" className="work-brush" />
         <div className="wrap work-grid">
           <div className="work-side">
@@ -93,7 +94,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <section className="section" aria-labelledby="svc-h" style={{ paddingTop: 24 }}>
         <div className="wrap">
-          <span className="svc-paper" data-px="0.07" aria-hidden="true"><PaperTear color="butter" variant={1} /></span>
+          <Gouache color="butter" variant={1} className="svc-paper" px={0.07}><Icon name="growth" size={64} /></Gouache>
           <div className="sec-head" data-reveal>
             <p className="eyebrow coral">{home.servicesEyebrow[lang]}</p>
             <h2 className="h2" id="svc-h">

@@ -43,6 +43,25 @@ export function PaperTear({ color = "coral", variant = 0, className, style }: { 
   );
 }
 
+/** Rounded gouache-paint blob with something inside: an icon, a short hand-written line or an image. */
+const BLOB = [
+  "M38 62C48 24 96 10 138 20c40 10 64 40 58 84-6 44-40 82-92 80C54 182 14 150 10 108 8 90 30 80 38 62Z",
+  "M22 84C20 40 62 12 108 14c48 2 82 30 82 76 0 48-34 86-86 88C56 180 24 134 22 84Z",
+  "M14 96C14 50 56 22 104 24c46 2 86 24 88 68 2 44-38 82-90 84C52 178 14 140 14 96Z",
+];
+export function Gouache({ color = "coral", variant = 0, className = "", style, px, children }: { color?: keyof typeof C; variant?: 0 | 1 | 2; px?: number; children?: ReactNode } & Deco) {
+  return (
+    <span className={`gouache g-${color} ${className}`} style={style} data-px={px} aria-hidden="true">
+      <svg className="g-bg" viewBox="0 0 200 200" focusable="false">
+        <path d={BLOB[variant]} fill={C[color]} />
+        <path d={BLOB[variant]} fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="3" transform="translate(100 100) scale(.94) translate(-100 -100)" />
+        <path d="M44 70c30-14 70-18 104-6M36 112c40-10 84-8 128 6M58 150c28 8 62 6 90-4" fill="none" stroke="rgba(255,255,255,.22)" strokeWidth="5" strokeLinecap="round" />
+      </svg>
+      <span className="g-in">{children}</span>
+    </span>
+  );
+}
+
 /** Dry brush stroke. */
 export function Brush({ color = "butter", className, style }: { color?: keyof typeof C } & Deco) {
   return (
@@ -217,7 +236,7 @@ export function ServiceArt({ name, className }: { name: "branding" | "social" | 
   if (name === "branding")
     return (
       <Svg vb="0 0 150 110" className={`sart ${className ?? ""}`}>
-        <path d="M14 30 36 12 70 18 92 8 126 24 120 70 134 96 90 102 52 96 18 100 8 66Z" fill={C.sea} opacity=".75" />
+        <path d="M18 58C12 30 38 10 74 10c40 0 66 18 62 48-4 30-30 46-68 44C40 100 22 84 18 58Z" fill={C.sea} opacity=".8" />
         <Swatches x={74} y={10} r={7} />
         <Bezier x={14} y={34} />
         <path d="M16 92h46" {...S} strokeWidth="1.8" strokeDasharray="1 7" />
@@ -226,7 +245,7 @@ export function ServiceArt({ name, className }: { name: "branding" | "social" | 
   if (name === "social")
     return (
       <Svg vb="0 0 150 110" className={`sart ${className ?? ""}`}>
-        <path d="M70 18 104 6 138 28 130 64 142 92 100 100 60 92Z" fill={C.butter} opacity=".85" />
+        <path d="M66 44C64 20 92 6 116 10c24 4 32 26 28 50-4 24-20 38-46 38-24 0-30-26-32-54Z" fill={C.butter} opacity=".9" />
         <Frame x={86} y={14} r={9} />
         <Camera x={8} y={30} r={-6} />
       </Svg>
@@ -234,7 +253,7 @@ export function ServiceArt({ name, className }: { name: "branding" | "social" | 
   if (name === "web")
     return (
       <Svg vb="0 0 150 110" className={`sart ${className ?? ""}`}>
-        <path d="M6 28 40 8 76 16 112 4 142 30 130 74 140 98 96 104 54 98 14 102 12 64Z" fill={C.coral} opacity=".7" />
+        <path d="M12 56C8 30 34 10 70 10c40 0 70 16 68 46-2 30-28 46-66 46C38 102 16 84 12 56Z" fill={C.coral} opacity=".75" />
         <Browser x={20} y={20} r={-3} />
         <Cursor x={86} y={58} />
         <path d="M112 12 100 24l12 12M124 12l12 12-12 12" {...S} strokeWidth="2.4" transform="translate(-4 4)" />
@@ -242,7 +261,7 @@ export function ServiceArt({ name, className }: { name: "branding" | "social" | 
     );
   return (
     <Svg vb="0 0 150 110" className={`sart ${className ?? ""}`}>
-      <path d="M8 40 30 14 64 22 94 6 128 22 142 56 124 92 82 100 40 96 12 80Z" fill={C.sea} opacity=".8" />
+      <path d="M12 56C8 30 34 10 72 10c40 0 66 16 64 46-2 32-28 46-66 46C38 102 16 86 12 56Z" fill={C.sea} opacity=".85" />
       <Chart x={26} y={30} />
       <Magnifier x={86} y={30} r={8} />
       <Rise x={16} y={8} />

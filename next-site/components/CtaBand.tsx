@@ -2,12 +2,12 @@ import Link from "next/link";
 import { PATHS, href, type Lang } from "@/lib/i18n";
 import { common, home } from "@/lib/content";
 import { ArrowUR } from "./Arrow";
-import { PaperTear, Sparks } from "./Art";
+import { Gouache, Sparks } from "./Art";
 
 export default function CtaBand({ lang }: { lang: Lang }) {
   return (
     <section className="cta section" aria-labelledby="cta-h">
-      <span className="cta-paper" data-px="0.06" aria-hidden="true"><PaperTear color="coral" variant={2} /></span>
+      <Gouache color="coral" variant={2} className="cta-paper" px={0.06}><span className="g-text">Make it fizz.</span></Gouache>
       <Sparks color="coral" className="cta-sparks" />
       <div className="wrap cta-grid">
         <div data-reveal>

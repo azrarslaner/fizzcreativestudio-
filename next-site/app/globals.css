@@ -2308,3 +2308,20 @@ section[aria-labelledby="svc-h"] > .wrap { position: relative; z-index: 1; }
   .deco-wrap { translate: none !important; }
 }
 .page-head { overflow-x: clip; }
+
+/* ---- gouache blobs: rounded paint shapes with an icon, a short note or an image inside ---- */
+.gouache { display: block; position: absolute; aspect-ratio: 1; pointer-events: none; will-change: translate; }
+.gouache .g-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.gouache .g-in { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 14%; }
+.gouache .g-in svg { width: 46%; height: auto; }
+.g-coral .g-in { color: #fff6ec; }
+.g-butter .g-in, .g-sea .g-in { color: var(--petrol); }
+.gouache .g-text { font-family: var(--hand); font-size: clamp(16px, 1.5vw, 22px); line-height: 1.15; transform: rotate(-4deg); display: block; }
+.hero-paper { width: 170px; left: 310px; bottom: 10px; transform: rotate(-6deg); }
+.hero-paper.hp2 { width: 120px; }
+.work-paper { width: 92px; left: 3%; right: auto; bottom: 4px; transform: rotate(-6deg); }
+.svc-paper { width: 130px; right: -20px; bottom: -22px; }
+.cta-paper { width: 150px; right: 9%; top: 18px; left: auto; transform: rotate(6deg); z-index: 1; }
+.people-paper { width: 120px; right: 4px; top: 10px; }
+.cd-paper { left: 292px; top: 160px; width: 110px; transform: rotate(-6deg); z-index: 0; }
+@media (max-width: 800px) { .cta-paper, .hero-paper.hp2 { display: none; } .hero-paper { width: 110px; left: auto; right: 14px; bottom: 6px; } }
