@@ -23,7 +23,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
   };
   return (
     <>
-      <section className="about-hero tint-butter">
+      <section className="about-hero">
         <div className="wrap about-hero-grid">
           <div className="about-copy">
             <p className="eyebrow">{a.eyebrow[lang]}</p>
@@ -51,10 +51,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="section tint-sea people-sec" aria-label={a.eyebrow[lang]}>
-        <figure className="corner-photo cp-man" aria-hidden="false">
-          <Image src="/assets/studio/photo-desk-man.webp" width={1448} height={1086} alt={alts.man[lang]} sizes="220px" />
-        </figure>
+      <section className="section" aria-label={a.eyebrow[lang]}>
         <div className="wrap people">
           {a.people.map((p) => (
             <article className="person" key={p.name} data-reveal>
@@ -72,13 +69,21 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="studio section torn-top torn-bottom studio-sec">
-        <figure className="corner-photo cp-cafe">
-          <Image src="/assets/studio/photo-cafe-camera.webp" width={1536} height={1024} alt={alts.cafe[lang]} sizes="240px" />
-        </figure>
-        <figure className="corner-photo cp-woman">
-          <Image src="/assets/studio/photo-desk-woman.webp" width={1448} height={1086} alt={alts.woman[lang]} sizes="200px" />
-        </figure>
+      <section className="section tight" aria-label={a.cities[lang]}>
+        <div className="wrap studio-photos">
+          <figure className="sp sp-a" data-reveal>
+            <Image src="/assets/studio/photo-desk-man.webp" width={1448} height={1086} alt={alts.man[lang]} sizes="(max-width: 800px) 100vw, 56vw" />
+          </figure>
+          <figure className="sp sp-b" data-reveal>
+            <Image src="/assets/studio/photo-desk-woman.webp" width={1448} height={1086} alt={alts.woman[lang]} sizes="(max-width: 800px) 100vw, 40vw" />
+          </figure>
+          <figure className="sp sp-c" data-reveal>
+            <Image src="/assets/studio/photo-cafe-camera.webp" width={1536} height={1024} alt={alts.cafe[lang]} sizes="(max-width: 800px) 100vw, 56vw" />
+          </figure>
+        </div>
+      </section>
+
+      <section className="studio section torn-top torn-bottom">
         <div className="wrap studio-grid">
           <div data-reveal>
             <p className="eyebrow">{a.cities[lang]}</p>

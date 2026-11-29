@@ -23,7 +23,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
   const sp = servicesPage;
   return (
     <>
-      <section className="page-head m-head tint-sea">
+      <section className="page-head m-head">
         <div className="wrap m-head-grid">
           <div>
             <p className="eyebrow">{sp.eyebrow[lang]}</p>
@@ -36,7 +36,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         </div>
       </section>
 
-      <section className="section tight tint-sea" style={{ paddingTop: 8 }} aria-label={sp.eyebrow[lang]}>
+      <section className="section tight" style={{ paddingTop: 8 }} aria-label={sp.eyebrow[lang]}>
         <div className="wrap">
           <div className="scraps">
             {services.map((s, i) => (

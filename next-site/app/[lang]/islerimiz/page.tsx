@@ -18,7 +18,7 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
   if (!isLang(lang)) notFound();
   return (
     <>
-      <section className="page-head tint-coral">
+      <section className="page-head">
         <div className="wrap work-head">
           <Deco name="arrow" className="deco-corner" />
           <p className="eyebrow">{workPage.eyebrow[lang]}</p>
