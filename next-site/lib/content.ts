@@ -29,7 +29,7 @@ export const common = {
   visitSite: t("Canlı siteyi ziyaret et", "Visit the live site", "Vizito faqen live"),
   footer: {
     line: t(
-      "Gittiğiniz yerler için markalaşma, sosyal medya, web ve growth.",
+      "Markalaşma, sosyal medya, web ve growth: hepsi tek stüdyoda.",
       "Branding, social media, web and growth for the places people walk into.",
       "Brendim, rrjete sociale, web dhe growth për vendet ku njerëzit hyjnë.",
     ),

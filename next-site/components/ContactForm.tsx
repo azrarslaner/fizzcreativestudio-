@@ -43,22 +43,44 @@ export default function ContactForm({ lang }: { lang: Lang }) {
     }
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: val("name"),
-          email: val("email"),
-          brand: val("brand"),
-          phone: val("phone"),
-          message: val("message"),
-          interests: picked,
-          consent: true,
-          lang,
-          website: val("website"),
-          elapsed: Date.now() - started.current,
-        }),
-      });
+      // Static hosting (GitHub Pages) has no server, so the exported site posts to a form-to-email service.
+      const endpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT;
+      const payload = {
+        name: val("name"),
+        email: val("email"),
+        brand: val("brand"),
+        phone: val("phone"),
+        message: val("message"),
+        interests: picked,
+        consent: true,
+        lang,
+        website: val("website"),
+        elapsed: Date.now() - started.current,
+      };
+      const res = endpoint
+        ? await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              _subject: `Fizz. web sitesi: ${payload.name}`,
+              _template: "table",
+              _captcha: "false",
+              _honey: payload.website,
+              _replyto: payload.email,
+              Ad: payload.name,
+              "E-posta": payload.email,
+              Marka: payload.brand,
+              Telefon: payload.phone,
+              Hizmetler: picked.join(", "),
+              Mesaj: payload.message,
+              Dil: lang,
+            }),
+          })
+        : await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
       if (res.ok) {
         setStatus("ok");
         formRef.current?.reset();

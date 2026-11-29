@@ -2,6 +2,8 @@ import type { MetadataRoute } from "next";
 import { LANGS, PATHS, absoluteUrl } from "@/lib/i18n";
 import { projects } from "@/lib/content";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths: string[] = [
     PATHS.home,
