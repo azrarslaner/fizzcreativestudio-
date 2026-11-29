@@ -2159,3 +2159,25 @@ fieldset.field {
 .contact-title.long {
   font-size: clamp(34px, 4vw, 58px);
 }
+
+/* ---- supplied collage scraps + studio photos ---- */
+.deco { display: block; height: auto; pointer-events: none; user-select: none; }
+.m-side { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.deco-side { width: clamp(130px, 14vw, 230px); transform: rotate(-4deg); margin-bottom: -6px; }
+.work-head { position: relative; }
+.deco-corner { position: absolute; right: 0; top: -10px; width: clamp(180px, 22vw, 330px); transform: rotate(4deg); z-index: 0; }
+.work-head > :not(.deco) { position: relative; z-index: 1; }
+.deco-inline { width: clamp(170px, 20vw, 280px); margin-top: 36px; transform: rotate(-5deg); }
+.studio-photos { display: grid; grid-template-columns: repeat(12, 1fr); gap: 22px; align-items: start; }
+.sp { margin: 0; border-radius: 22px; overflow: hidden; background: var(--paper, #efe6d8); }
+.sp img { display: block; width: 100%; height: auto; }
+.sp-a { grid-column: 1 / span 7; transform: rotate(-0.8deg); }
+.sp-b { grid-column: 8 / span 5; margin-top: 56px; transform: rotate(1.1deg); }
+.sp-c { grid-column: 4 / span 7; transform: rotate(0.6deg); }
+@media (max-width: 800px) {
+  .studio-photos { grid-template-columns: 1fr; gap: 16px; }
+  .sp-a, .sp-b, .sp-c { grid-column: 1; margin-top: 0; }
+  .deco-corner { display: none; }
+  .deco-side { width: 120px; }
+}
+.page-head { overflow-x: clip; }

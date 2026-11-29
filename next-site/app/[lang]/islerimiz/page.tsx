@@ -4,6 +4,7 @@ import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { seo, workPage } from "@/lib/content";
 import WorkList from "@/components/WorkList";
+import Deco from "@/components/Deco";
 import CtaBand from "@/components/CtaBand";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -18,7 +19,8 @@ export default async function WorkPage({ params }: { params: Promise<{ lang: str
   return (
     <>
       <section className="page-head">
-        <div className="wrap">
+        <div className="wrap work-head">
+          <Deco name="arrow" className="deco-corner" />
           <p className="eyebrow">{workPage.eyebrow[lang]}</p>
           <h1 className="m-title long wide">
             {workPage.titleA[lang]}

@@ -5,6 +5,7 @@ import { buildMetadata } from "@/lib/seo";
 import { processPage, seo } from "@/lib/content";
 import StepsIcons from "@/components/StepsIcons";
 import Faq from "@/components/Faq";
+import Deco from "@/components/Deco";
 import CtaBand from "@/components/CtaBand";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -28,7 +29,7 @@ export default async function ProcessPage({ params }: { params: Promise<{ lang: 
               <span className="dotc">.</span>
             </h1>
           </div>
-          <p className="m-intro">{p.intro[lang]}</p>
+          <div className="m-side"><Deco name="notebook" className="deco-side" /><p className="m-intro">{p.intro[lang]}</p></div>
         </div>
       </section>
       <section className="section tight" style={{ paddingTop: 24 }}>

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { aboutPage, home, seo } from "@/lib/content";
+import Image from "next/image";
 import CtaBand from "@/components/CtaBand";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
@@ -15,6 +16,11 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
   const { lang } = await params;
   if (!isLang(lang)) notFound();
   const a = aboutPage;
+  const alts = {
+    man: { tr: "Stüdyoda bilgisayar başında çalışan tasarımcı", en: "A designer working at a computer in the studio", sq: "Një dizajner që punon para kompjuterit në studio" },
+    woman: { tr: "Ekrana dikkatle bakan, pencere kenarındaki çalışma masasında bir tasarımcı", en: "A designer looking closely at the screen at a desk by the window", sq: "Një dizajnere që shikon me vëmendje ekranin në tavolinën pranë dritares" },
+    cafe: { tr: "Kafede masaya oturmuş, kameradaki fotoğraflara birlikte bakan iki kişi", en: "Two people at a café table looking through photos on a camera together", sq: "Dy persona në një kafene që shikojnë së bashku fotot në kamerë" },
+  };
   return (
     <>
       <section className="about-hero">
@@ -60,6 +66,20 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               </ul>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="section tight" aria-label={a.cities[lang]}>
+        <div className="wrap studio-photos">
+          <figure className="sp sp-a" data-reveal>
+            <Image src="/assets/studio/photo-desk-man.webp" width={1448} height={1086} alt={alts.man[lang]} sizes="(max-width: 800px) 100vw, 56vw" />
+          </figure>
+          <figure className="sp sp-b" data-reveal>
+            <Image src="/assets/studio/photo-desk-woman.webp" width={1448} height={1086} alt={alts.woman[lang]} sizes="(max-width: 800px) 100vw, 40vw" />
+          </figure>
+          <figure className="sp sp-c" data-reveal>
+            <Image src="/assets/studio/photo-cafe-camera.webp" width={1536} height={1024} alt={alts.cafe[lang]} sizes="(max-width: 800px) 100vw, 56vw" />
+          </figure>
         </div>
       </section>
 
