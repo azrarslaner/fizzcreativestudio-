@@ -7,6 +7,7 @@ import { EMAIL, INSTAGRAM_URL, common } from "@/lib/content";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import RevealInit from "@/components/RevealInit";
+import FxInit from "@/components/FxInit";
 
 const serif = Instrument_Serif({
   subsets: ["latin", "latin-ext"],
@@ -67,6 +68,7 @@ export default async function RootLayout({ children, params }: { children: React
         <main id="main">{children}</main>
         <Footer lang={lang} />
         <RevealInit />
+        <FxInit />
       </body>
     </html>
   );

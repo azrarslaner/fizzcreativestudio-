@@ -1,21 +1,18 @@
 import type { Lang } from "@/lib/i18n";
 import { steps } from "@/lib/content";
-import Icon, { type IconName } from "./Icons";
+import { StepArt, Squiggle } from "./Art";
 
-const ICONS: IconName[] = ["listen", "plan", "make", "grow"];
+const ART = ["listen", "plan", "make", "grow"] as const;
 
 export default function StepsIcons({ lang }: { lang: Lang }) {
   return (
+    <div className="isteps-wrap">
+    <Squiggle color="butter" className="isteps-line" />
     <ol className="isteps">
       {steps.map((s, i) => (
         <li key={s.n} className="istep" data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
           <div className="istep-top">
-            <span className={`blob b${i}`}><Icon name={ICONS[i]} size={52} /></span>
-            {i < steps.length - 1 && (
-              <svg className="istep-arrow" viewBox="0 0 70 24" fill="none" aria-hidden="true">
-                <path d="M2 12h62M54 3l12 9-12 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            )}
+            <span className={`stepart-wrap sw${i}`}><StepArt name={ART[i]} /></span>
           </div>
           <span className="istep-n">{s.n}</span>
           <h3>{s.name[lang]}</h3>
@@ -24,5 +21,6 @@ export default function StepsIcons({ lang }: { lang: Lang }) {
         </li>
       ))}
     </ol>
+    </div>
   );
 }

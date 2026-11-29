@@ -11,6 +11,8 @@ import WorkCarousel from "@/components/WorkCarousel";
 import Steps from "@/components/Steps";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
+import Deco from "@/components/Deco";
+import { Brush, HandArrow, PaperTear, Sparks } from "@/components/Art";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -24,6 +26,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <section className="hero">
+        <span className="hero-paper" data-px="0.06" aria-hidden="true"><PaperTear color="sea" variant={1} /></span>
+        <span className="hero-paper hp2" data-px="-0.05" aria-hidden="true"><PaperTear color="butter" variant={2} /></span>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <svg className="hero-ticks" viewBox="0 0 54 54" aria-hidden="true" fill="none" strokeLinecap="round" strokeWidth="3">
@@ -55,13 +59,18 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           </div>
           <div className="hero-art">
             <img src="/assets/hero/founders-collage.webp" alt={home.collageAlt[lang]} width={1666} height={944} fetchPriority="high" decoding="async" />
+            <Deco name="statue" className="hero-statue" px={0.1} sizes="(max-width: 700px) 90px, 170px" />
+            <HandArrow variant={1} className="hero-arrow" />
+            <Sparks color="coral" className="hero-sparks" />
           </div>
         </div>
       </section>
 
       <Marquee items={home.marquee[lang]} pauseLabel={home.marqueePause[lang]} playLabel={home.marqueePlay[lang]} />
 
-      <section className="section tight" aria-labelledby="work-h">
+      <section className="section tight work-sea torn-top torn-bottom" aria-labelledby="work-h">
+        <span className="work-paper" data-px="0.07" aria-hidden="true"><PaperTear color="coral" variant={0} /></span>
+        <Brush color="butter" className="work-brush" />
         <div className="wrap work-grid">
           <div className="work-side">
             <div className="titleblock" data-reveal>
@@ -70,10 +79,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 {home.workA[lang]} <span className="it">{home.workB[lang]}</span>
               </h2>
             </div>
-            <svg className="curve-arrow" viewBox="0 0 140 70" fill="none" aria-hidden="true">
-              <path d="M4 6C30 52 90 64 132 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              <path d="M112 30 133 36 120 54" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <HandArrow variant={0} className="curve-arrow" />
           </div>
           <div className="work-main">
             <WorkCarousel prev={home.prev[lang]} next={home.next[lang]} label={home.carousel[lang]}>
@@ -87,6 +93,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <section className="section" aria-labelledby="svc-h" style={{ paddingTop: 24 }}>
         <div className="wrap">
+          <span className="svc-paper" data-px="0.07" aria-hidden="true"><PaperTear color="butter" variant={1} /></span>
           <div className="sec-head" data-reveal>
             <p className="eyebrow coral">{home.servicesEyebrow[lang]}</p>
             <h2 className="h2" id="svc-h">

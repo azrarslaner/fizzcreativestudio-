@@ -4,6 +4,7 @@ import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
 import { aboutPage, home, seo } from "@/lib/content";
 import CtaBand from "@/components/CtaBand";
+import { Brush, PaperTear, Sparks, Tape } from "@/components/Art";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -21,6 +22,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         <div className="wrap about-hero-grid">
           <div className="about-copy">
             <p className="eyebrow">{a.eyebrow[lang]}</p>
+            <Brush color="butter" className="about-brush" />
+            <Sparks color="coral" className="about-sparks" />
             <h1 className="m-title long it-title">
               {a.titleA[lang]} <span className="it">{a.titleB[lang]}</span>
             </h1>
@@ -36,6 +39,9 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
           </div>
           <div className="about-frame">
             <span className="scrap-back" aria-hidden="true" />
+            <span className="about-paper" data-px="0.06" aria-hidden="true"><PaperTear color="sea" variant={0} /></span>
+            <Tape className="about-tape t1" />
+            <Tape className="about-tape t2" color="coral" />
             <img src="/assets/hero/founders-collage.webp" alt={home.collageAlt[lang]} width={1666} height={944} decoding="async" fetchPriority="high" />
             <svg className="doodle-arrow about-doodle" viewBox="0 0 140 70" fill="none" aria-hidden="true">
               <path d="M4 6C30 52 90 64 132 36" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -45,7 +51,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         </div>
       </section>
 
-      <section className="section" aria-label={a.eyebrow[lang]}>
+      <section className="section people-sec" aria-label={a.eyebrow[lang]}>
+        <span className="people-paper" data-px="0.08" aria-hidden="true"><PaperTear color="butter" variant={1} /></span>
         <div className="wrap people">
           {a.people.map((p) => (
             <article className="person" key={p.name} data-reveal>

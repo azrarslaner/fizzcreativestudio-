@@ -7,6 +7,8 @@ import { seo, services, servicesPage } from "@/lib/content";
 import { ArrowUR } from "@/components/Arrow";
 import Icon from "@/components/Icons";
 import CtaBand from "@/components/CtaBand";
+import Deco from "@/components/Deco";
+import { ServiceArt, Brush, Sparks, HandArrow } from "@/components/Art";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -24,7 +26,9 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
     <>
       <section className="page-head m-head">
         <div className="wrap m-head-grid">
-          <div>
+          <div className="head-deco">
+            <Brush color="butter" className="head-brush" />
+            <Sparks color="coral" className="head-sparks" />
             <p className="eyebrow">{sp.eyebrow[lang]}</p>
             <h1 className="m-title long wide">
               {sp.titleA[lang]}
@@ -41,6 +45,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
             {services.map((s, i) => (
               <article key={s.key} className={`scrap s${i}`} id={s.key} data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
                 <div className="scrap-icon"><Icon name={ICON[s.key]} size={72} /></div>
+                <ServiceArt name={s.key} className="scrap-art" />
                 <h2>{s.name[lang]}</h2>
                 <p className="scrap-line">{s.line[lang]}</p>
                 <p className="eyebrow" style={{ marginTop: 18, fontSize: 11 }}>{sp.includes[lang]}</p>
@@ -63,12 +68,17 @@ export default async function ServicesPage({ params }: { params: Promise<{ lang:
         </div>
       </section>
 
-      <section className="section tight">
-        <div className="wrap" data-reveal style={{ display: "grid", gap: 12, maxWidth: 820 }}>
-          <h2 className="h3">{sp.customTitle[lang]}</h2>
-          <p className="lead">{sp.customText[lang]}</p>
+      <section className="section custom-band studio torn-top torn-bottom">
+        <div className="wrap custom-grid">
+          <div data-reveal style={{ display: "grid", gap: 12, maxWidth: 820 }}>
+            <h2 className="h3">{sp.customTitle[lang]}</h2>
+            <p className="lead">{sp.customText[lang]}</p>
+          </div>
+          <Deco name="blob" className="custom-deco" px={0.06} sizes="(max-width: 700px) 120px, 280px" />
+          <HandArrow variant={0} color="butter" className="custom-arrow" />
         </div>
       </section>
+      <div style={{ height: 44 }} />
       <CtaBand lang={lang} />
     </>
   );

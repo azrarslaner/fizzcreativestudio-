@@ -6,6 +6,8 @@ import { processPage, seo } from "@/lib/content";
 import StepsIcons from "@/components/StepsIcons";
 import Faq from "@/components/Faq";
 import CtaBand from "@/components/CtaBand";
+import Deco from "@/components/Deco";
+import { Brush, Sparks } from "@/components/Art";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const { lang } = await params;
@@ -21,17 +23,19 @@ export default async function ProcessPage({ params }: { params: Promise<{ lang: 
     <>
       <section className="page-head m-head">
         <div className="wrap m-head-grid">
-          <div>
+          <div className="head-deco">
+            <Brush color="butter" className="head-brush" />
+            <Sparks color="coral" className="head-sparks" />
             <p className="eyebrow">{p.eyebrow[lang]}</p>
             <h1 className="m-title long wide">
               {p.titleA[lang]}
               <span className="dotc">.</span>
             </h1>
           </div>
-          <p className="m-intro">{p.intro[lang]}</p>
+          <div className="m-side"><Deco name="notebook" className="deco-side" px={0.08} /><p className="m-intro">{p.intro[lang]}</p></div>
         </div>
       </section>
-      <section className="section tight" style={{ paddingTop: 24 }}>
+      <section className="section steps-band studio torn-top torn-bottom" style={{ paddingTop: 70 }}>
         <div className="wrap">
           <StepsIcons lang={lang} />
           <p className="hand" style={{ marginTop: 44 }}>{p.timing[lang]}</p>

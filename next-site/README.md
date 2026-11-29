@@ -58,3 +58,10 @@ Note: the route needs a Node server runtime (Vercel, Netlify, a Node host). It w
 ## Page layouts from the mockup
 
 Services, process, about and contact follow Azra's mockup (paper-scrap service cards with icons, icon blobs joined by arrows, about with collage and facts, contact with icon list). Mockup details that are not real data were not carried over: the "3+ / 200+ / 10+" stats (replaced by true facts: 2 founders, 2 cities, 3 languages) and the placeholder contact details (real email and Instagram are used).
+
+## Art direction layer (decorative graphics)
+
+- `components/Art.tsx`: hand-drawn SVG details (torn paper, brush strokes, tape, arrows, sparks, service and process compositions). Palette colours only, `aria-hidden`.
+- `components/Deco.tsx`: supplied collage artwork from `public/assets/studio/` (statue, notebook and coffee, torn-paper arrow, abstract shapes), used unmodified.
+- `components/FxInit.tsx`: very light paper parallax (`data-px`), off for reduced motion and below 800px. Arrows and the process line draw once on scroll (`data-draw`, handled in `RevealInit.tsx`).
+- Styles live at the end of `app/globals.css`. On mobile most details are hidden. The three supplied studio photos are not used on purpose (they are AI-generated; the brief allows only approved real photos).

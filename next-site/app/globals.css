@@ -2159,3 +2159,150 @@ fieldset.field {
 .contact-title.long {
   font-size: clamp(34px, 4vw, 58px);
 }
+
+/* =====================================================================
+   Art direction layer: paper scraps, tape, brush, hand-drawn lines.
+   Everything below is decorative (aria-hidden) and sits around content.
+   ===================================================================== */
+.art { display: block; width: 100%; height: auto; overflow: visible; pointer-events: none; }
+.deco-wrap { display: block; pointer-events: none; user-select: none; will-change: translate; }
+.deco-wrap .deco { display: block; width: 100%; height: auto; }
+.draw-svg { overflow: visible; }
+
+/* hand-drawn lines draw themselves once, when scrolled into view */
+.js [data-draw] path,
+.js path[data-draw] { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s cubic-bezier(0.5, 0, 0.2, 1); }
+.js [data-draw].in path,
+.js path[data-draw].in { stroke-dashoffset: 0; }
+.js .draw-head[data-draw], .js [data-draw] .draw-head { transition-delay: 0.9s; }
+
+/* masking tape */
+.tape { position: absolute; display: block; width: 86px; height: 24px; background: var(--butter); opacity: 0.92; z-index: 4; box-shadow: 0 1px 3px rgba(22, 35, 43, 0.18);
+  clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 100% 0, 96% 25%, 100% 50%, 96% 75%, 100% 100%, 10% 100%, 6% 90%, 3% 100%, 0 90%, 3% 60%, 0 35%); }
+.tape-coral { background: var(--coral); }
+.tape-sea { background: var(--sea); }
+
+/* ---- Home hero ---- */
+.hero-art > img { position: relative; z-index: 1; }
+.hero { position: relative; overflow-x: clip; }
+.hero > .wrap { position: relative; z-index: 1; }
+.hero-paper { position: absolute; left: -70px; bottom: 6px; width: 250px; z-index: 0; transform: rotate(-8deg); opacity: 0.9; }
+.hero-paper.hp2 { left: auto; right: -50px; top: 70px; bottom: auto; width: 150px; transform: rotate(14deg); }
+.hero-statue { position: absolute; right: calc(var(--pad) + 2%); bottom: -34px; width: clamp(96px, 10.5vw, 160px); z-index: 3; }
+.hero-statue .deco { animation: statue 16s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes statue { 50% { transform: translateY(-5px) rotate(2.5deg); } }
+.hero-arrow { position: absolute; left: -2%; bottom: 3%; width: clamp(70px, 8vw, 118px); z-index: 2; transform: rotate(-8deg); }
+.hero-sparks { position: absolute; right: 22%; top: -2%; width: 40px; z-index: 2; }
+
+/* ---- Home: selected work on Sea Glass ---- */
+.work-sea { background: var(--sea); position: relative; }
+.work-sea > .wrap { position: relative; z-index: 2; }
+.work-sea .eyebrow { color: var(--petrol); }
+.work-sea .h2 { color: var(--ink); }
+.work-sea .h2 .it { color: var(--petrol); }
+.work-sea .curve-arrow { width: 130px; margin-left: 8px; }
+.work-paper { position: absolute; left: 2.5%; bottom: 34px; width: 120px; transform: rotate(-9deg); z-index: 1; }
+.work-brush { position: absolute; left: calc(var(--pad) - 14px); top: 168px; width: 230px; z-index: 1; opacity: 0.95; }
+section[aria-labelledby="svc-h"], section[aria-labelledby="proc-h"] { position: relative; }
+.svc-paper { position: absolute; right: -44px; top: 150px; width: 250px; transform: rotate(7deg); z-index: 0; }
+section[aria-labelledby="svc-h"] { overflow-x: clip; }
+section[aria-labelledby="svc-h"] > .wrap { position: relative; z-index: 1; }
+.cta-paper { position: absolute; right: -36px; top: -26px; width: 240px; transform: rotate(9deg); z-index: 0; opacity: 0.95; }
+.cta-sparks { position: absolute; left: 3%; bottom: 22px; width: 38px; }
+.cta .cta-grid { position: relative; z-index: 1; }
+
+/* ---- page heads ---- */
+.head-deco { position: relative; }
+.head-deco > :not(.art) { position: relative; z-index: 1; }
+.head-brush { position: absolute; left: -6px; bottom: -4px; width: min(360px, 62%); z-index: 0; opacity: 0.95; }
+.head-sparks { position: absolute; left: -36px; top: -4px; width: 40px; }
+.m-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.deco-side { align-self: flex-end; width: clamp(120px, 13vw, 200px); margin-bottom: -8px; transform: rotate(-6deg); }
+
+/* ---- Hizmetler ---- */
+.scrap { position: relative; }
+.scrap-art { position: absolute; right: 10px; top: 24px; width: 104px; transform: rotate(4deg); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.scrap.s1 .scrap-art, .scrap.s3 .scrap-art { transform: rotate(-4deg); }
+.scrap:hover .scrap-art { transform: rotate(-2deg) translateY(-4px) scale(1.06); }
+.custom-band .h3, .custom-band .lead { color: var(--cream); }
+.custom-band .lead { color: rgba(246, 241, 234, 0.88); }
+.custom-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 40px; }
+.custom-deco { width: clamp(150px, 18vw, 260px); transform: rotate(6deg); }
+.custom-arrow { position: absolute; right: clamp(180px, 22vw, 320px); top: -22px; width: 100px; }
+
+/* ---- Süreç: the four stages, joined by a line that draws on scroll ---- */
+.steps-band { overflow-x: clip; }
+.steps-band .istep h3 { color: var(--cream); }
+.steps-band .istep-n { color: var(--butter); }
+.steps-band .istep .when { color: var(--sea); }
+.steps-band .istep p { color: rgba(246, 241, 234, 0.86); }
+.steps-band .hand { color: var(--butter); }
+.isteps-wrap { position: relative; padding-top: 44px; }
+.isteps-line { position: absolute; left: 0; top: 0; width: 100%; height: 44px; }
+.stepart-wrap { display: block; width: clamp(120px, 11vw, 160px); }
+.istep:hover .stepart-wrap { transform: rotate(-2deg) translateY(-3px); }
+.stepart-wrap { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.sw1 { transform: rotate(2deg); } .sw3 { transform: rotate(-2deg); }
+
+/* ---- Hakkımızda ---- */
+.about-frame { position: relative; }
+.about-frame > img { position: relative; z-index: 1; }
+.about-paper { position: absolute; left: -7%; top: -9%; width: 52%; transform: rotate(-6deg); z-index: 0; }
+.about-tape.t1 { left: 8%; top: -10px; transform: rotate(-7deg); }
+.about-tape.t2 { right: 6%; bottom: 8px; transform: rotate(5deg); }
+.about-copy { position: relative; }
+.about-brush { display: block; width: 190px; margin: -4px 0 -30px; position: relative; z-index: 0; }
+.about-sparks { position: absolute; right: 6%; top: -8px; width: 38px; }
+.about-copy > :not(.art) { position: relative; z-index: 1; }
+.people-sec { position: relative; overflow-x: clip; }
+.people-sec > .wrap { position: relative; z-index: 1; }
+.people-paper { position: absolute; right: -24px; top: 26px; width: 150px; transform: rotate(8deg); z-index: 0; }
+
+/* ---- İşlerimiz ---- */
+.work-head { position: relative; }
+.work-head > :not(.deco-wrap):not(.art) { position: relative; z-index: 1; }
+.work-head .deco-corner { position: absolute; right: -14px; top: -20px; width: clamp(190px, 23vw, 330px); transform: rotate(5deg); z-index: 0; }
+.work-head .head-sparks { left: -36px; top: 0; }
+.work-title-brush { display: block; width: 250px; margin: -6px 0 -10px; position: relative; z-index: 0; }
+.work-hand { position: absolute; left: 50%; top: 232px; width: 110px; transform: rotate(10deg); z-index: 1; }
+.pcard { transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.4s ease; }
+.pcard:hover { transform: translateY(-8px) rotate(-0.6deg); box-shadow: 0 24px 34px -20px rgba(22, 35, 43, 0.4); }
+.wcell:nth-child(even) .pcard:hover { transform: translateY(-8px) rotate(0.6deg); }
+
+/* ---- İletişim ---- */
+.contact-deco { position: relative; height: 290px; margin-top: 30px; }
+.cd-paper { position: absolute; left: -24px; top: 26px; width: 250px; transform: rotate(-4deg); z-index: 0; }
+.cd-notebook { position: absolute; left: 26px; top: 0; width: 230px; transform: rotate(-5deg); z-index: 1; }
+.cd-arrow { position: absolute; left: 270px; top: 78px; width: 118px; transform: rotate(6deg); z-index: 1; }
+.cd-sparks { position: absolute; left: 236px; top: 6px; width: 38px; }
+
+/* ---- tablet ---- */
+@media (max-width: 1100px) {
+  .isteps-line { display: none; }
+  .isteps-wrap { padding-top: 0; }
+  .work-hand, .custom-arrow { display: none; }
+}
+
+/* ---- mobile: fewer details ---- */
+@media (max-width: 800px) {
+  .hero-paper.hp2, .hero-arrow, .hero-sparks, .work-paper, .work-brush, .svc-paper, .cta-paper, .about-paper, .people-paper,
+  .about-sparks, .head-sparks, .about-brush, .work-title-brush, .head-brush, .cd-arrow, .cd-sparks, .work-head .deco-corner { display: none; }
+  .hero-statue { right: 12px; bottom: -22px; width: 84px; }
+  .scrap-art { width: 76px; top: 18px; }
+  .custom-grid { grid-template-columns: 1fr; }
+  .custom-deco { width: 130px; justify-self: end; }
+  .deco-side { width: 100px; }
+  .contact-deco { height: 190px; margin-top: 22px; }
+  .cd-paper { width: 170px; top: 18px; }
+  .cd-notebook { width: 150px; left: 14px; }
+  .stepart-wrap { width: 120px; }
+}
+
+/* ---- reduced motion: show everything, move nothing ---- */
+@media (prefers-reduced-motion: reduce) {
+  .js [data-draw] path, .js path[data-draw] { stroke-dashoffset: 0; transition: none; }
+  .hero-statue .deco { animation: none; }
+  .pcard, .scrap-art, .stepart-wrap { transition: none; }
+  .deco-wrap { translate: none !important; }
+}
+.page-head { overflow-x: clip; }

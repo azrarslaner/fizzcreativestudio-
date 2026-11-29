@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 export default function RevealInit() {
   const path = usePathname();
   useEffect(() => {
-    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in)"));
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]:not(.in), [data-draw]:not(.in)"));
     if (!("IntersectionObserver" in window)) {
       els.forEach((e) => e.classList.add("in"));
       return;
