@@ -20,7 +20,7 @@ export default async function ProcessPage({ params }: { params: Promise<{ lang: 
   const p = processPage;
   return (
     <>
-      <section className="page-head m-head">
+      <section className="page-head m-head tint-butter">
         <div className="wrap m-head-grid">
           <div>
             <p className="eyebrow">{p.eyebrow[lang]}</p>
@@ -32,13 +32,13 @@ export default async function ProcessPage({ params }: { params: Promise<{ lang: 
           <div className="m-side"><Deco name="notebook" className="deco-side" /><p className="m-intro">{p.intro[lang]}</p></div>
         </div>
       </section>
-      <section className="section tight" style={{ paddingTop: 24 }}>
+      <section className="section tight tint-butter" style={{ paddingTop: 24 }}>
         <div className="wrap">
           <StepsIcons lang={lang} />
           <p className="hand" style={{ marginTop: 44 }}>{p.timing[lang]}</p>
         </div>
       </section>
-      <section className="section" style={{ background: "var(--paper)" }} aria-labelledby="pf">
+      <section className="section tint-sea" aria-labelledby="pf">
         <div className="wrap faq-grid">
           <div data-reveal>
             <h2 className="h2" id="pf">

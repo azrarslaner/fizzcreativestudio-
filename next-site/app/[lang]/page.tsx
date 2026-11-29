@@ -61,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
       <Marquee items={home.marquee[lang]} pauseLabel={home.marqueePause[lang]} playLabel={home.marqueePlay[lang]} />
 
-      <section className="section tight" aria-labelledby="work-h">
+      <section className="section tight tint-sea" aria-labelledby="work-h">
         <div className="wrap work-grid">
           <div className="work-side">
             <div className="titleblock" data-reveal>
@@ -85,7 +85,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <section className="section" aria-labelledby="svc-h" style={{ paddingTop: 24 }}>
+      <section className="section tint-butter" aria-labelledby="svc-h" style={{ paddingTop: 24 }}>
         <div className="wrap">
           <div className="sec-head" data-reveal>
             <p className="eyebrow coral">{home.servicesEyebrow[lang]}</p>
@@ -129,7 +129,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <section className="section" aria-labelledby="proc-h" style={{ paddingTop: "clamp(80px,10vw,150px)" }}>
+      <section className="section tint-coral" aria-labelledby="proc-h" style={{ paddingTop: "clamp(80px,10vw,150px)" }}>
         <div className="wrap">
           <div className="sec-head" data-reveal style={{ marginBottom: 48 }}>
             <p className="eyebrow coral">{home.processEyebrow[lang]}</p>
@@ -146,7 +146,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         </div>
       </section>
 
-      <section className="section" style={{ background: "var(--paper)" }} aria-labelledby="faq-h">
+      <section className="section tint-butter" aria-labelledby="faq-h">
         <div className="wrap faq-grid">
           <div data-reveal>
             <p className="eyebrow coral">{home.faqEyebrow[lang]}</p>

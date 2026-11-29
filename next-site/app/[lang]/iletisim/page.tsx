@@ -18,7 +18,7 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
   if (!isLang(lang)) notFound();
   const c = contactPage;
   return (
-    <section className="page-head m-head">
+    <section className="page-head m-head tint-sea">
       <div className="wrap contact-grid">
         <div>
           <p className="eyebrow">{lang === "tr" ? "Bizimle iletişime geçin" : lang === "en" ? "Get in touch" : "Lidhuni me ne"}</p>
