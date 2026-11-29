@@ -10,3 +10,13 @@ export const CROP: Record<string, { pos: string; z: number; o: string }> = {
   "tayga-pets": { pos: "100% 50%", z: 1.7, o: "50% 35%" },
   "mbreti-i-flokut": { pos: "100% 50%", z: 1.45, o: "50% 45%" },
 };
+
+/**
+ * Card photos supplied by Azra (AI-generated visuals, 2026-11-29). Cropped to the photo area only:
+ * the baked-in logos, like badge and card text were cropped out, and the original logo files are overlaid instead.
+ */
+export const CARD: Record<string, { src: string; w: number; h: number; pos: string; alt: { tr: string; en: string; sq: string } }> = {
+  "beim-agency": { src: "/assets/projects/cards/beim-card.webp", w: 550, h: 464, pos: "50% 40%", alt: { tr: "Mor ışıklı bir ortamda monitörde gülümseyen içerik üreticisi", en: "A creator smiling on a camera monitor under purple lights", sq: "Një krijuese që buzëqesh në monitor nën drita vjollcë" } },
+  "tayga-pets": { src: "/assets/projects/cards/tayga-card.webp", w: 895, h: 637, pos: "22% 40%", alt: { tr: "Krem renkli sweatshirt giymiş bir Cavalier köpeği", en: "A Cavalier dog wearing a cream sweatshirt", sq: "Një qen Cavalier me duks krem" } },
+  "mbreti-i-flokut": { src: "/assets/projects/cards/mbreti-card.webp", w: 490, h: 600, pos: "50% 50%", alt: { tr: "Bitkiler, ahşap ışıklı panel ve krem koltuklu bekleme alanı", en: "A waiting area with plants, a lit wood panel and a cream armchair", sq: "Një hapësirë pritjeje me bimë, panel druri me dritë dhe kolltuk krem" } },
+};

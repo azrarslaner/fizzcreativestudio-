@@ -50,3 +50,7 @@ Note: the route needs a Node server runtime (Vercel, Netlify, a Node host). It w
 - Confirm `NEXT_PUBLIC_SITE_URL` (defaults to `https://fizzcreativestudio.com`).
 - Analytics and cookies are intentionally absent. Add them only with a consent banner and a real configuration.
 - The Mbreti i Flokut screenshot shows the clinic's own public phone number as it appears on their live site.
+
+## Card visuals (AI-generated, supplied by Azra)
+
+`public/assets/projects/cards/*.webp` are crops of AI-generated visuals provided on 2026-11-29. Only the photo area is used; the baked-in logos, the like badge and card text were cropped out and the original logo files are overlaid by the site instead. They are not photographs of the real clinic, dog or event. Swap them for real photos when available (`CARD` in `components/logos.ts`). The case pages still show the real website screenshots.

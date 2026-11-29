@@ -1288,6 +1288,9 @@ button {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 }
 .wrow:nth-child(even) .wrow-art {
+  order: 2;
+}
+.wrow-art {
   display: grid;
   grid-template-columns: 42% 58%;
   min-height: 340px;

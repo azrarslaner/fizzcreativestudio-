@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { PATHS, href, type Lang } from "@/lib/i18n";
 import { common, projects, workPage, type ServiceKey } from "@/lib/content";
-import { LOGO, CROP } from "./logos";
+import { LOGO, CARD } from "./logos";
 import { ArrowUR } from "./Arrow";
 
 const ORDER: ("all" | ServiceKey)[] = ["all", "branding", "social", "web", "growth"];
@@ -41,12 +41,12 @@ export default function WorkList({ lang }: { lang: Lang }) {
                 </div>
                 <div className="wrow-shot">
                   <Image
-                    src={p.shots[0].src}
-                    alt={p.shots[0].alt[lang]}
-                    width={p.shots[0].w}
-                    height={p.shots[0].h}
+                    src={CARD[p.slug].src}
+                    alt={CARD[p.slug].alt[lang]}
+                    width={CARD[p.slug].w}
+                    height={CARD[p.slug].h}
                     sizes="(max-width: 860px) 100vw, 30vw"
-                    style={{ objectPosition: CROP[p.slug].pos, ["--z" as string]: CROP[p.slug].z * 0.92, ["--o" as string]: CROP[p.slug].o }}
+                    style={{ objectPosition: CARD[p.slug].pos }}
                   />
                 </div>
               </div>

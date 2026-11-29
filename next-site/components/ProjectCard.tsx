@@ -3,16 +3,15 @@ import Link from "next/link";
 import { PATHS, href, type Lang } from "@/lib/i18n";
 import { common, projects } from "@/lib/content";
 import { ArrowR } from "./Arrow";
-import { CROP, LOGO } from "./logos";
+import { CARD, LOGO } from "./logos";
 
 type P = (typeof projects)[number];
 
 
 export default function ProjectCard({ p, lang }: { p: P; lang: Lang }) {
-  const c = CROP[p.slug];
+  const c = CARD[p.slug];
   const logo = LOGO[p.slug];
-  const shot = p.shots[0];
-  const url = href(lang, `${PATHS.work}/${p.slug}`);
+    const url = href(lang, `${PATHS.work}/${p.slug}`);
   return (
     <article className="pcard" aria-labelledby={`pc-${p.slug}`}>
       <div className="pcard-art">
@@ -26,14 +25,7 @@ export default function ProjectCard({ p, lang }: { p: P; lang: Lang }) {
           )}
         </div>
         <div className="pcard-shot">
-          <Image
-            src={shot.src}
-            alt={shot.alt[lang]}
-            width={shot.w}
-            height={shot.h}
-            sizes="260px"
-            style={{ objectPosition: c.pos, ["--z" as string]: c.z, ["--o" as string]: c.o }}
-          />
+          <Image src={c.src} alt={c.alt[lang]} width={c.w} height={c.h} sizes="260px" style={{ objectPosition: c.pos }} />
         </div>
       </div>
       <div className="pcard-body">
