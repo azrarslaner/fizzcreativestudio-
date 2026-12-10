@@ -541,7 +541,7 @@ fres.addEventListener('click',e=>{const bt=e.target.closest('[data-fadd]');if(!b
 
 /* ---- bulut eşitleme (Firebase) ---- */
 const FBK='fizz-fb-config';
-const DEFAULT_FB=null; /* firebaseConfig buraya gömülürse her bilgisayarda otomatik açılır */
+const DEFAULT_FB={apiKey:"AIzaSyDKrTa4UE51XYf_KEB5TolGhnpueygXXtE",authDomain:"fizz-takip.firebaseapp.com",projectId:"fizz-takip",storageBucket:"fizz-takip.firebasestorage.app",messagingSenderId:"496919038544",appId:"1:496919038544:web:14108f170fe0ca9d4cdf55"}; /* firebaseConfig buraya gömülürse her bilgisayarda otomatik açılır */
 const fb={cfg:null,user:null,db:null,auth:null,m:null,last:{},synced:false,unsub:null,state:'off'};
 const cj=o=>{const c=v=>Array.isArray(v)?v.map(c):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,c(v[k])])):v;return JSON.stringify(c(o))};
 function fbCfg(){try{return JSON.parse(localStorage.getItem(FBK))||DEFAULT_FB}catch(e){return DEFAULT_FB}}
