@@ -168,7 +168,7 @@ footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(-
 <main class="wrap">
  <section class="find" aria-label="Haritada ara">
   <h3>Haritada ara, otomatik ekle</h3>
-  <form class="row" id="findForm"><input id="fq" placeholder="İşletme adı + konum, örn. Kafe Prizren Priştine" aria-label="İşletme adı ve konum"><button class="btn coral" id="fgo">Ara</button></form>
+  <form class="row" id="findForm"><input id="fq" placeholder="İşletme adı + konum (örn. Kafe Prizren Priştine) veya Google Maps linki" aria-label="İşletme adı ve konum"><button class="btn coral" id="fgo">Ara</button></form>
   <div class="res" id="fres"></div>
   <small id="fnote"></small>
   <details class="how"><summary>Google ile arama nasıl açılır? (5 dk, bir kere)</summary>
@@ -455,13 +455,21 @@ noteTxt();
 fnote.addEventListener('click',e=>{if(e.target.id!=='gKey')return;
  const v=prompt('Google Places API (New) anahtarını yapıştır. Boş bırakıp Tamam dersen kaldırılır.',localStorage.getItem(GK)||'');
  if(v===null)return;v.trim()?localStorage.setItem(GK,v.trim()):localStorage.removeItem(GK);noteTxt();toast(v.trim()?'Anahtar kaydedildi':'Anahtar kaldırıldı')});
-async function searchGoogle(q,key){
- const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':key,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.primaryTypeDisplayName'},body:JSON.stringify({textQuery:q,languageCode:'tr',pageSize:8})});
+function parseMapsUrl(u){
+ if(/(goo\.gl|maps\.app)/i.test(u))return{short:true};
+ let name='';const m=u.match(/\/maps\/place\/([^/@?]+)/i);
+ if(m){try{name=decodeURIComponent(m[1].replace(/\+/g,' '))}catch(_){name=m[1].replace(/\+/g,' ')}}
+ else{const qm=u.match(/[?&]q=([^&]+)/);if(qm){try{name=decodeURIComponent(qm[1].replace(/\+/g,' '))}catch(_){}}}
+ let c=u.match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||u.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+ return{name:name.trim(),lat:c?+c[1]:null,lon:c?+c[2]:null}}
+async function searchGoogle(q,key,geo){
+ const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':key,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.primaryTypeDisplayName'},body:JSON.stringify({textQuery:q,languageCode:'tr',pageSize:8,...(geo&&geo.lat!=null?{locationBias:{circle:{center:{latitude:geo.lat,longitude:geo.lon},radius:300}}}:{})})});
  if(!r.ok)throw new Error('Google '+r.status);
  const j=await r.json();
  return (j.places||[]).map(p=>({name:p.displayName?.text||'',category:p.primaryTypeDisplayName?.text||'',phone:p.internationalPhoneNumber||p.nationalPhoneNumber||'',address:p.formattedAddress||'',maps:p.googleMapsUri||'',web:p.websiteUri?'yes':'no',webUrl:p.websiteUri||'',soc:{}}))}
-async function searchOsm(q){
- const u='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=8&accept-language=tr&q='+encodeURIComponent(q);
+async function searchOsm(q,geo){
+ const vb=geo&&geo.lat!=null?`&bounded=1&viewbox=${geo.lon-.01},${geo.lat+.01},${geo.lon+.01},${geo.lat-.01}`:'';
+ const u='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=8&accept-language=tr'+vb+'&q='+encodeURIComponent(q);
  const r=await fetch(u);if(!r.ok)throw new Error('OSM '+r.status);
  const j=await r.json();
  return j.map(p=>{const x=p.extratags||{},nm=p.name||p.display_name.split(',')[0];
@@ -480,7 +488,16 @@ function resHtml(){
 $('#findForm').addEventListener('submit',async e=>{
  e.preventDefault();const q=fq.value.trim();if(!q)return;
  fres.innerHTML='<div class="rs"><span>Aranıyor…</span></div>';
- try{const k=localStorage.getItem(GK);found=k?await searchGoogle(q,k):await searchOsm(q);
+ try{const k=localStorage.getItem(GK);
+  if(/^https?:\/\//i.test(q)){
+   const g=parseMapsUrl(q);
+   if(g.short){fres.innerHTML='<div class="rs"><span>Bu kısa bir Google linki, tarayıcı açamıyor. Linki tarayıcıda aç, adres çubuğundaki uzun linki kopyalayıp buraya yapıştır.</span></div>';return}
+   if(!g.name){fres.innerHTML='<div class="rs"><span>Linkten işletme adı okunamadı. Maps’te işletmeyi aç ve adres çubuğundaki linki yapıştır.</span></div>';return}
+   found=[];
+   try{found=k?await searchGoogle(g.name,k,g):await searchOsm(g.name,g)}catch(_){}
+   if(!found.length)found=[{name:g.name,category:'',phone:'',address:'',web:'unk',webUrl:'',soc:{}}];
+   found=found.slice(0,3).map(x=>({...x,maps:q}));
+  } else found=k?await searchGoogle(q,k):await searchOsm(q);
   fres.innerHTML=found.length?resHtml():'<div class="rs"><span>Sonuç bulunamadı. Adı ve şehri farklı yazmayı dene, ya da elle ekle.</span></div>'}
  catch(err){found=[];fres.innerHTML=`<div class="rs"><span>Arama başarısız (${esc(err.message)}). İnternet bağlantını${localStorage.getItem(GK)?' ve API anahtarını':''} kontrol et.</span></div>`}});
 fres.addEventListener('click',e=>{const bt=e.target.closest('[data-fadd]');if(!bt)return;
