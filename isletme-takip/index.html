@@ -110,6 +110,8 @@ select{padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;back
 .rs .btn{border-color:var(--petrol);color:var(--petrol)}
 .rs .btn.coral{color:#fff;border-color:var(--coral)}
 .rs .btn[disabled]{opacity:.5;cursor:default}
+.how{font-size:13.5px}.how summary{cursor:pointer;font-weight:700;color:var(--butter)}
+.how ol{margin:8px 0 0 20px;display:grid;gap:5px}.how a{color:var(--butter)}.how code{background:rgba(246,241,234,.15);padding:1px 6px;border-radius:5px}
 /* modal */
 dialog{border:0;border-radius:18px;padding:0;width:min(720px,94vw);max-height:92vh;background:var(--cream);color:var(--ink);overflow:auto}
 dialog::backdrop{background:rgba(22,35,43,.55)}
@@ -169,6 +171,16 @@ footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(-
   <form class="row" id="findForm"><input id="fq" placeholder="İşletme adı + konum, örn. Kafe Prizren Priştine" aria-label="İşletme adı ve konum"><button class="btn coral" id="fgo">Ara</button></form>
   <div class="res" id="fres"></div>
   <small id="fnote"></small>
+  <details class="how"><summary>Google ile arama nasıl açılır? (5 dk, bir kere)</summary>
+   <ol>
+    <li><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">console.cloud.google.com</a> adresinde yeni bir proje oluştur (örn. “Fizz Takip”).</li>
+    <li>Projede faturalandırmayı aç (kart ister; Google aylık ücretsiz kullanım hakkı verir). <a href="https://console.cloud.google.com/billing" target="_blank" rel="noopener">Faturalandırma</a> bölümünden mutlaka bir <b>bütçe uyarısı</b> koy.</li>
+    <li><a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener">Places API (New)</a> sayfasında “Etkinleştir”e bas.</li>
+    <li><a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Kimlik bilgileri</a> → “Kimlik bilgisi oluştur” → “API anahtarı”.</li>
+    <li>Anahtarı kısıtla: Uygulama kısıtlaması = Web siteleri, <code>https://fizzcreativestudio.com/*</code>; API kısıtlaması = Places API (New). Böylece anahtar başkasında çalışmaz.</li>
+    <li>Anahtarı kopyala, yukarıdaki “Google Places anahtarı ekle”ye yapıştır. Bitti: aramalar Google’dan gelir, site var/yok ve Maps linki otomatik dolar.</li>
+   </ol>
+  </details>
  </section>
  <div class="bar">
   <div class="row">
