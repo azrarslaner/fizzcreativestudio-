@@ -1,7 +1,6 @@
 User-Agent: *
 Allow: /
 Disallow: /api/
-Disallow: /isletme-takip/
 
 Host: https://fizzcreativestudio.com
 Sitemap: https://fizzcreativestudio.com/sitemap.xml
