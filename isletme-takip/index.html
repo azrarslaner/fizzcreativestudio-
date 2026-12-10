@@ -155,6 +155,7 @@ footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(-
   <svg viewBox="0 0 420 200" aria-label="Fizz." role="img"><g fill="#F6F1EA"><rect width="40" height="200"/><rect width="92" height="36"/><rect y="84" width="82" height="34"/><rect x="106" width="40" height="200"/><path d="M160 0H256V36L212 164H256V200H160V164L204 36H160Z"/><path d="M270 0H366V36L322 164H366V200H270V164L314 36H270Z"/></g><rect x="380" y="160" width="40" height="40" fill="#E06A4E"/></svg>
   <span class="sub">İşletme takip</span>
   <div class="actions">
+   <button class="btn" id="bSync" title="Ortak liste (Firebase)">☁ Eşitleme: kapalı</button>
    <button class="btn" id="bExport">JSON yedek al</button>
    <button class="btn" id="bCsv">CSV indir</button>
    <button class="btn" id="bImport">İçe aktar</button>
@@ -205,7 +206,7 @@ footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(-
  <div class="count" id="count"></div>
  <div id="view"></div>
 </main>
-<footer>Veriler bu tarayıcıda saklanır. Düzenli olarak “JSON yedek al” ile dosyaya kaydet.</footer>
+<footer>Eşitleme kapalıysa veriler sadece bu tarayıcıda saklanır; “JSON yedek al” ile dosyaya kaydet.</footer>
 
 <dialog id="dlg">
  <div class="mh"><h2 id="dtitle">Yeni işletme</h2></div>
@@ -236,6 +237,38 @@ footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(-
    <button type="submit" class="btn coral" id="dSave">Kaydet</button>
   </div>
  </form>
+</dialog>
+<dialog id="sdlg">
+ <div class="mh"><h2>Ortak liste (bulut)</h2></div>
+ <div class="mf">
+  <p id="sstate" style="font-weight:700"></p>
+  <p style="color:var(--muted);font-size:14px">Açınca iki bilgisayar aynı listeyi görür ve eklemeler anında karşıya düşer. Sadece izin verdiğin Google hesapları girebilir.</p>
+  <label class="fld"><span>Firebase yapılandırması (firebaseConfig)</span><textarea id="scfg" placeholder="const firebaseConfig = { apiKey: &quot;…&quot;, authDomain: &quot;…&quot;, projectId: &quot;…&quot; … };"></textarea></label>
+  <div class="mfoot" style="justify-content:flex-start;flex-wrap:wrap">
+   <button class="btn" id="sSave">Yapılandırmayı kaydet</button>
+   <button class="btn coral" id="sIn">Google ile giriş</button>
+   <button class="btn" id="sOut">Çıkış</button>
+   <button class="btn danger" id="sRm">Bağlantıyı kaldır</button>
+   <button class="btn" id="sClose" style="margin-left:auto">Kapat</button>
+  </div>
+  <details class="how" style="color:var(--ink)"><summary style="color:var(--petrol)">Kurulum adımları (bir kere, ~10 dk)</summary>
+   <ol>
+    <li><a style="color:var(--petrol)" href="https://console.firebase.google.com/" target="_blank" rel="noopener">console.firebase.google.com</a> → “Proje ekle” (Analytics kapalı olabilir).</li>
+    <li>Build → <b>Firestore Database</b> → Veritabanı oluştur (production modu, bölge: eur3).</li>
+    <li>Build → <b>Authentication</b> → Başla → Google’ı etkinleştir. Ayarlar → “Yetkili alanlar”a <code>fizzcreativestudio.com</code> ekle.</li>
+    <li>Firestore → Kurallar sekmesine aşağıdakini yapıştır (e-postaları ikinizinkiyle değiştir) ve Yayınla.<br><code style="display:block;white-space:pre-wrap;margin:6px 0;padding:8px;background:rgba(29,74,94,.08)">rules_version = '2';
+service cloud.firestore {
+ match /databases/{db}/documents {
+  match /isletmeler/{id} {
+   allow read, write: if request.auth != null
+     &amp;&amp; request.auth.token.email_verified == true
+     &amp;&amp; request.auth.token.email in ['AZRA@gmail.com','GOKTUG@gmail.com'];
+  }
+ }
+}</code></li>
+    <li>Proje ayarları (dişli) → “Uygulamalarınız” → Web (&lt;/&gt;) ekle → çıkan <b>firebaseConfig</b> bloğunu yukarıya yapıştır, kaydet, “Google ile giriş” yap. İkinci bilgisayarda da aynısını yap.</li>
+   </ol></details>
+ </div>
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
@@ -346,7 +379,7 @@ function render(){
   const key=st.gb==='status'?(b=>b.status):matrix;
   v.innerHTML=`<div class="board">${cols.map(([k,n])=>{const items=r.filter(b=>key(b)===k);return `<section class="col" data-col="${k}"><h3>${n}<span>${items.length}</span></h3>${items.map(kcard).join('')}</section>`}).join('')}</div>`}
 }
-function persist(){save();render()}
+function persist(){save();render();pushDiff()}
 
 /* events */
 document.addEventListener('click',e=>{
@@ -505,6 +538,53 @@ $('#findForm').addEventListener('submit',async e=>{
 fres.addEventListener('click',e=>{const bt=e.target.closest('[data-fadd]');if(!bt)return;
  const p=found[+bt.dataset.fadd];const ws=fres.querySelector(`[data-fweb="${bt.dataset.fadd}"]`);if(ws)p.web=ws.value;const o=normItem({...p,status:'yeni',notes:'Haritadan otomatik eklendi ('+(localStorage.getItem(GK)?'Google':'OpenStreetMap')+'). Bilgileri kontrol et.'});
  data.unshift(o);st.open=o.id;persist();fres.innerHTML=resHtml();toast(`“${o.name}” eklendi`)});
+
+/* ---- bulut eşitleme (Firebase) ---- */
+const FBK='fizz-fb-config';
+const DEFAULT_FB=null; /* firebaseConfig buraya gömülürse her bilgisayarda otomatik açılır */
+const fb={cfg:null,user:null,db:null,auth:null,m:null,last:{},synced:false,unsub:null,state:'off'};
+const cj=o=>{const c=v=>Array.isArray(v)?v.map(c):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,c(v[k])])):v;return JSON.stringify(c(o))};
+function fbCfg(){try{return JSON.parse(localStorage.getItem(FBK))||DEFAULT_FB}catch(e){return DEFAULT_FB}}
+function parseCfg(t){const m=t.match(/\{[\s\S]*\}/);if(!m)throw 0;
+ const x=m[0].replace(/^\s*\/\/.*$/gm,'').replace(/'/g,'"').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/,\s*}/g,'}');
+ const o=JSON.parse(x);if(!o.apiKey||!o.projectId)throw 0;return o}
+const SYN={off:'kapalı',load:'bağlanıyor…',in:'giriş yap',conn:'açık',err:'bağlantı hatası',denied:'izin yok'};
+function setSync(k){fb.state=k;const e=fb.user?.email;
+ $('#bSync').textContent='☁ Eşitleme: '+SYN[k]+(k==='conn'&&e?' · '+e:'');
+ $('#sstate').textContent='Durum: '+SYN[k]+(k==='denied'?' (bu Google hesabı Firestore kurallarında izinli değil)':k==='err'?' (yapılandırmayı ve yetkili alanları kontrol et)':'')+(e&&k==='conn'?' · '+e:'')}
+async function fbInit(){
+ const cfg=fbCfg();if(!cfg){setSync('off');return}
+ setSync('load');
+ try{const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [A,Au,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  const app=A.initializeApp(cfg);fb.auth=Au.getAuth(app);fb.db=F.getFirestore(app);fb.m={Au,F};
+  Au.onAuthStateChanged(fb.auth,u=>{fb.user=u;if(u)fbListen();else{fbStop();setSync('in')}})}
+ catch(e){setSync('err')}}
+function fbStop(){if(fb.unsub){fb.unsub();fb.unsub=null}fb.synced=false;fb.last={}}
+function fbListen(){fbStop();const {F}=fb.m;setSync('conn');
+ fb.unsub=F.onSnapshot(F.collection(fb.db,'isletmeler'),snap=>{
+  const remote=snap.docs.map(d=>normItem(d.data())).filter(x=>x.name);
+  fb.last={};remote.forEach(x=>fb.last[x.id]=cj(x));
+  if(!fb.synced){const ids=new Set(remote.map(x=>x.id));const local=data.filter(x=>!ids.has(x.id));
+   data=[...remote,...local];fb.synced=true;save();render();pushDiff();
+   if(local.length)toast(`${local.length} yerel kayıt buluta yüklendi`)}
+  else{data=remote;save();render()}
+  setSync('conn')},
+  err=>setSync(err&&err.code==='permission-denied'?'denied':'err'))}
+function pushDiff(){if(!fb.synced||!fb.user||!fb.m)return;const {F}=fb.m;const cur=new Set();
+ data.forEach(b=>{cur.add(b.id);const j=cj(b);if(fb.last[b.id]!==j){fb.last[b.id]=j;
+  F.setDoc(F.doc(fb.db,'isletmeler',b.id),JSON.parse(j)).catch(e=>toast('Buluta yazılamadı: '+(e.code||'hata')))}});
+ Object.keys(fb.last).forEach(id=>{if(!cur.has(id)){delete fb.last[id];F.deleteDoc(F.doc(fb.db,'isletmeler',id)).catch(()=>{})}})}
+const sdlg=$('#sdlg');
+$('#bSync').onclick=()=>{const c=fbCfg();$('#scfg').value=c?JSON.stringify(c,null,1):'';setSync(fb.state);sdlg.showModal()};
+$('#sClose').onclick=()=>sdlg.close();
+sdlg.addEventListener('click',e=>{if(e.target===sdlg)sdlg.close()});
+$('#sSave').onclick=()=>{try{const o=parseCfg($('#scfg').value);localStorage.setItem(FBK,JSON.stringify(o));toast('Kaydedildi, sayfa yenileniyor');setTimeout(()=>location.reload(),700)}catch(e){toast('Yapılandırma okunamadı. firebaseConfig bloğunun tamamını yapıştır.')}};
+$('#sIn').onclick=async()=>{if(!fb.m){toast('Önce yapılandırmayı kaydet');return}
+ try{await fb.m.Au.signInWithPopup(fb.auth,new fb.m.Au.GoogleAuthProvider());sdlg.close()}catch(e){toast('Giriş olmadı: '+(e.code||'hata'))}};
+$('#sOut').onclick=async()=>{if(fb.m)await fb.m.Au.signOut(fb.auth);toast('Çıkış yapıldı')};
+$('#sRm').onclick=()=>{if(confirm('Bu tarayıcıdaki bulut bağlantısı kaldırılsın mı? Liste bu tarayıcıda kalır, bulutta silinmez.')){localStorage.removeItem(FBK);location.reload()}};
+fbInit();
 
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 render();
