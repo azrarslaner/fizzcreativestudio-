@@ -326,6 +326,7 @@ function card(b){
   <div><h4>Sosyal medya</h4><ul>${soc}</ul></div>
   <div><h4>Notlar</h4><div class="notes">${esc(b.notes||'—')}</div></div>
   <div class="card-act"><button class="btn sm" data-act="edit">Düzenle</button>
+   <select class="sm" data-act="web" aria-label="Web sitesi durumu"><option value="unk" ${b.web==='unk'?'selected':''}>Site: bilinmiyor</option><option value="yes" ${b.web==='yes'?'selected':''}>Site: var</option><option value="no" ${b.web==='no'?'selected':''}>Site: yok</option></select>
    <select class="sm" data-act="status" aria-label="Durum">${STATUS.map(([k,n])=>`<option value="${k}" ${b.status===k?'selected':''}>${n}</option>`).join('')}</select>
    <button class="btn sm danger" data-act="del" style="margin-left:auto">Sil</button></div>
  </div></article>`}
@@ -365,7 +366,7 @@ document.addEventListener('click',e=>{
   case'clear':Object.assign(st,{q:'',cat:'',web:'',soc:'',plat:[],status:'',heat:''});$('#q').value='';render();break}
 });
 document.addEventListener('change',e=>{
- if(e.target.dataset.act==='status'){const b=data.find(x=>x.id===e.target.closest('[data-id]').dataset.id);b.status=e.target.value;persist()}});
+ const ac=e.target.dataset.act;if(ac==='status'||ac==='web'){const b=data.find(x=>x.id===e.target.closest('[data-id]').dataset.id);if(ac==='status')b.status=e.target.value;else{b.web=e.target.value;if(b.web!=='yes')b.webUrl=''}persist()}});
 $('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('#cat').addEventListener('change',e=>{st.cat=e.target.value;render()});
 $('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
@@ -484,7 +485,8 @@ function resHtml(){
  if(!found.length)return'';
  return found.map((p,i)=>{const dup=data.some(b=>b.name.toLocaleLowerCase('tr')===p.name.toLocaleLowerCase('tr')&&(b.address===p.address||(b.phone&&b.phone===p.phone)));
   return `<div class="rs"><div><b>${esc(p.name)}</b> <span class="meta">${esc(p.category)}</span><div class="meta">${esc(p.address)}${p.phone?' · '+esc(p.phone):''} · ${p.web==='yes'?'Site var':p.web==='no'?'Site yok':'Site bilinmiyor'}</div></div>
-  <button class="btn sm ${dup?'':'coral'}" data-fadd="${i}" ${dup?'disabled':''}>${dup?'Zaten ekli':'+ Ekle'}</button></div>`}).join('')}
+  <div class="row" style="gap:8px;flex-wrap:nowrap"><select class="sm" data-fweb="${i}" aria-label="Web sitesi durumu"><option value="unk" ${p.web==='unk'?'selected':''}>Site: bilinmiyor</option><option value="yes" ${p.web==='yes'?'selected':''}>Site: var</option><option value="no" ${p.web==='no'?'selected':''}>Site: yok</option></select>
+  <button class="btn sm ${dup?'':'coral'}" data-fadd="${i}" ${dup?'disabled':''}>${dup?'Zaten ekli':'+ Ekle'}</button></div></div>`}).join('')}
 $('#findForm').addEventListener('submit',async e=>{
  e.preventDefault();const q=fq.value.trim();if(!q)return;
  fres.innerHTML='<div class="rs"><span>Aranıyor…</span></div>';
@@ -501,7 +503,7 @@ $('#findForm').addEventListener('submit',async e=>{
   fres.innerHTML=found.length?resHtml():'<div class="rs"><span>Sonuç bulunamadı. Adı ve şehri farklı yazmayı dene, ya da elle ekle.</span></div>'}
  catch(err){found=[];fres.innerHTML=`<div class="rs"><span>Arama başarısız (${esc(err.message)}). İnternet bağlantını${localStorage.getItem(GK)?' ve API anahtarını':''} kontrol et.</span></div>`}});
 fres.addEventListener('click',e=>{const bt=e.target.closest('[data-fadd]');if(!bt)return;
- const p=found[+bt.dataset.fadd];const o=normItem({...p,status:'yeni',notes:'Haritadan otomatik eklendi ('+(localStorage.getItem(GK)?'Google':'OpenStreetMap')+'). Bilgileri kontrol et.'});
+ const p=found[+bt.dataset.fadd];const ws=fres.querySelector(`[data-fweb="${bt.dataset.fadd}"]`);if(ws)p.web=ws.value;const o=normItem({...p,status:'yeni',notes:'Haritadan otomatik eklendi ('+(localStorage.getItem(GK)?'Google':'OpenStreetMap')+'). Bilgileri kontrol et.'});
  data.unshift(o);st.open=o.id;persist();fres.innerHTML=resHtml();toast(`“${o.name}” eklendi`)});
 
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
