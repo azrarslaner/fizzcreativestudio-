@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PATHS, href, type Lang } from "@/lib/i18n";
+import { localPages } from "@/lib/local";
 import { EMAIL, INSTAGRAM, INSTAGRAM_URL, common } from "@/lib/content";
 
 export default function Footer({ lang }: { lang: Lang }) {
@@ -18,6 +19,11 @@ export default function Footer({ lang }: { lang: Lang }) {
             <Link href={href(lang, PATHS.services)}>{common.nav.services[lang]}</Link>
             <Link href={href(lang, PATHS.work)}>{common.nav.work[lang]}</Link>
             <Link href={href(lang, PATHS.process)}>{common.nav.process[lang]}</Link>
+            {localPages.map((p) => (
+              <Link key={p.slug} href={href(lang, `/${p.slug}`)}>
+                {p.footerLabel[lang]}
+              </Link>
+            ))}
           </div>
           <div className="col">
             <h2 className="fh">{f.find[lang]}</h2>

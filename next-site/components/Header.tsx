@@ -27,7 +27,7 @@ export default function Header({ lang }: { lang: Lang }) {
   const burger = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
-  const homeLike = [PATHS.home, PATHS.about, PATHS.services, PATHS.process, PATHS.contact].includes(base as never);
+  const homeLike = [PATHS.home, PATHS.about, PATHS.services, PATHS.process, PATHS.contact].includes(base as never) || base.startsWith("/sakarya-");
 
   useEffect(() => {
     if (!open) return;

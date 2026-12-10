@@ -225,9 +225,9 @@ export const home = {
   h1b: t("sosyal medya ve", "social media and", "rrjete sociale dhe"),
   h1c: t("web tasarım.", "web design.", "dizajn web."),
   sub: t(
-    "Priştine, İstanbul ve Sakarya'da psikolojiyi ve kodu aynı masada buluşturan yaratıcı stüdyo.",
-    "A creative studio in Prishtina, Istanbul and Sakarya where psychology and code share one desk.",
-    "Studio krijuese në Prishtinë, Stamboll dhe Sakarya ku psikologjia dhe kodi ndajnë një tavolinë.",
+    "Sakarya, İstanbul ve Priştine'de psikolojiyi ve kodu aynı masada buluşturan yaratıcı reklam ve sosyal medya ajansı.",
+    "A creative advertising and social media agency in Sakarya, Istanbul and Prishtina where psychology and code share one desk.",
+    "Agjenci kreative reklamash dhe rrjetesh sociale në Sakarya, Stamboll dhe Prishtinë ku psikologjia dhe kodi ndajnë një tavolinë.",
   ),
   btnWork: t("İşlerimizi İnceleyin", "See our work", "Shihni punët tona"),
   collageAlt: t(
@@ -658,14 +658,14 @@ export const privacyPage = {
 export const seo = {
   home: {
     title: t(
-      "Markalaşma, Sosyal Medya ve Web Tasarım | Priştine, İstanbul ve Sakarya | Fizz.",
-      "Branding, Social Media and Web Design | Prishtina, Istanbul and Sakarya | Fizz.",
-      "Brendim, Rrjete Sociale dhe Dizajn Web | Prishtinë, Stamboll dhe Sakarya | Fizz.",
+      "Reklam, Sosyal Medya ve Web Tasarım Ajansı | Sakarya, İstanbul, Priştine | Fizz.",
+      "Advertising, Social Media and Web Design Agency | Sakarya, Istanbul, Prishtina | Fizz.",
+      "Agjenci Reklamash, Rrjetesh Sociale dhe Dizajni Web | Sakarya, Stamboll, Prishtinë | Fizz.",
     ),
     desc: t(
-      "Priştine, İstanbul ve Sakarya'da markalaşma, sosyal medya, web tasarım ve growth hizmetleri veren iki kurucunun yaratıcı stüdyosu. Psikoloji ve kod aynı masada.",
-      "A two-founder creative studio in Prishtina, Istanbul and Sakarya doing branding, social media, web design and growth. Psychology and code at the same desk.",
-      "Studio krijuese me dy themelues në Prishtinë, Stamboll dhe Sakarya: brendim, rrjete sociale, dizajn web dhe growth. Psikologjia dhe kodi në një tavolinë.",
+      "Sakarya, İstanbul ve Priştine'de reklam, markalaşma, sosyal medya, web tasarım ve growth hizmetleri veren butik ajans. İki kurucu, psikoloji ve kod aynı masada.",
+      "A boutique agency serving Sakarya, Istanbul and Prishtina: advertising, branding, social media, web design and growth. Two founders, psychology and code at one desk.",
+      "Agjenci butik për Sakarya, Stamboll dhe Prishtinë: reklama, brendim, rrjete sociale, dizajn web dhe growth. Dy themelues, psikologjia dhe kodi në një tavolinë.",
     ),
   },
   about: {
@@ -677,9 +677,9 @@ export const seo = {
     ),
   },
   services: {
-    title: t("Markalaşma, Sosyal Medya, Web Tasarım ve Growth Hizmetleri | Fizz.", "Branding, Social Media, Web Design and Growth Services | Fizz.", "Shërbime Brendimi, Rrjetesh Sociale, Dizajni Web dhe Growth | Fizz."),
+    title: t("Reklam, Markalaşma, Sosyal Medya, Web Tasarım ve Growth Hizmetleri | Fizz.", "Branding, Social Media, Web Design and Growth Services | Fizz.", "Shërbime Brendimi, Rrjetesh Sociale, Dizajni Web dhe Growth | Fizz."),
     desc: t(
-      "Markalaşma, sosyal medya, web tasarım ve growth: logo, içerik planı, web sitesi, Meta ve Google reklamları, yerel SEO.",
+      "Reklam ajansı hizmetleri: markalaşma, sosyal medya, web tasarım ve growth. Logo, içerik planı, web sitesi, Meta ve Google reklamları, yerel SEO.",
       "Branding, social media, web design and growth: logos, content plans, websites, Meta and Google ads, local SEO.",
       "Brendim, rrjete sociale, dizajn web dhe growth: logo, plan përmbajtjeje, faqe, reklama Meta dhe Google, SEO lokale.",
     ),
