@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fizz. İşletme Takip</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect width='10' height='10' fill='%23E06A4E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#F6F1EA;--petrol:#1D4A5E;--coral:#E06A4E;--glass:#A9C3C5;--butter:#F2D27A;--ink:#16232B;
+--line:rgba(29,74,94,.18);--paper:#FBF8F3;--muted:#5d7480}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font:15px/1.5 'DM Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+header{background:var(--petrol);color:var(--cream)}
+.top{display:flex;align-items:center;gap:28px;padding:22px 0;flex-wrap:wrap}
+.top svg{height:34px;width:auto;display:block}
+.top .sub{font:italic 22px 'Instrument Serif',serif;opacity:.85}
+.top .actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--petrol);background:transparent;padding:9px 16px;border-radius:999px;font-weight:700;font-size:13.5px;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:rgba(29,74,94,.08)}
+header .btn{border-color:rgba(246,241,234,.45);color:var(--cream)}
+header .btn:hover{background:rgba(246,241,234,.12)}
+.btn.coral{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn.coral:hover{background:#cf5a3e}
+.btn.sm{padding:5px 12px;font-size:12.5px}
+.btn.danger{color:#b23a22;border-color:rgba(178,58,34,.4)}
+.stats{display:grid;grid-template-columns:repeat(4,auto) 1fr;gap:40px;padding:6px 0 26px;align-items:end}
+.stat b{font:400 44px/1 Anton,sans-serif;letter-spacing:.01em;display:block}
+.stat span{font-size:12.5px;opacity:.75;text-transform:uppercase;letter-spacing:.08em}
+.stat.hot b{color:var(--butter)}
+.stat.hot b::after,h2::after{content:".";color:var(--coral)}
+.stat.hot b::after{content:""}
+.tip{justify-self:end;max-width:300px;font:italic 18px/1.25 'Instrument Serif',serif;opacity:.85;text-align:right}
+/* toolbar */
+.bar{padding:22px 0 8px;display:grid;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;padding:11px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper)}
+.search input:focus{border-color:var(--petrol);outline:none}
+select{padding:10px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);cursor:pointer}
+.seg{display:inline-flex;border:1.5px solid var(--petrol);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:8px 16px;font-weight:700;font-size:13.5px}
+.seg button[aria-pressed=true]{background:var(--petrol);color:var(--cream)}
+.filters{display:grid;gap:10px;padding:14px 0 6px;border-top:1px solid var(--line)}
+.fg{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fg>label.t{width:92px;font:700 11.5px 'DM Sans';text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.chip{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:500;transition:all .15s;display:inline-flex;gap:6px;align-items:center}
+.chip:hover{border-color:var(--petrol)}
+.chip[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.chip.hot[aria-pressed=true]{background:var(--coral);border-color:var(--coral)}
+.chip i{font-style:normal;opacity:.6;font-size:12px}
+.count{font:italic 20px 'Instrument Serif',serif;color:var(--muted);margin:10px 0 14px}
+/* cards */
+.list{display:grid;gap:12px;padding-bottom:80px}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;transition:border-color .15s}
+.card.open{border-color:var(--petrol)}
+.card-h{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:14px 18px;width:100%;text-align:left;border:0;background:transparent}
+.heat{width:12px;height:12px;background:var(--glass)}
+.heat.hot{background:var(--coral)}.heat.warm{background:var(--butter)}
+.nm{font-weight:700;font-size:17px}
+.meta{font-size:13.5px;color:var(--muted)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(29,74,94,.09);color:var(--petrol);white-space:nowrap}
+.tag.no{background:rgba(224,106,78,.14);color:#b8452b}
+.tag.yes{background:rgba(169,195,197,.5)}
+.tag.st{background:var(--petrol);color:var(--cream)}
+.card-b{padding:0 18px 18px 46px;display:none;gap:18px;grid-template-columns:1fr 1fr}
+.card.open .card-b{display:grid}
+.card-b h4{font:700 11.5px 'DM Sans';text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+.card-b a{color:var(--petrol);word-break:break-all}
+.card-b ul{list-style:none;padding:0;display:grid;gap:3px}
+.notes{white-space:pre-wrap}
+.card-b .full{grid-column:1/-1}
+.card-act{display:flex;gap:8px;flex-wrap:wrap;grid-column:1/-1;padding-top:6px;border-top:1px solid var(--line)}
+.empty{padding:70px 20px;text-align:center}
+.empty h2,h2{font:400 40px/1 Anton,sans-serif;text-transform:uppercase;color:var(--petrol)}
+.empty p{font:italic 22px 'Instrument Serif',serif;color:var(--muted);margin:10px 0 20px}
+/* kanban */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(270px,1fr);gap:14px;overflow-x:auto;padding-bottom:80px;align-items:start}
+.col{background:rgba(169,195,197,.28);border-radius:14px;padding:12px;min-height:180px}
+.col.over{outline:2px dashed var(--coral)}
+.col h3{font:400 18px Anton,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--petrol);display:flex;justify-content:space-between;margin:2px 4px 12px}
+.col h3 span{font:700 13px 'DM Sans';color:var(--muted)}
+.kc{background:var(--paper);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:9px;cursor:grab;display:grid;gap:6px}
+.kc:active{cursor:grabbing}
+.kc.drag{opacity:.4}
+.kc .nm{font-size:15px}
+.kc .tags{justify-content:flex-start}
+
+.find{background:var(--petrol);color:var(--cream);border-radius:16px;padding:18px 20px;margin:22px 0 4px;display:grid;gap:12px}
+.find h3{font:400 22px Anton,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+.find h3::after{content:".";color:var(--coral)}
+.find .row input{flex:1 1 260px;padding:11px 16px;border:0;border-radius:999px;background:var(--cream);color:var(--ink)}
+.find .btn{border-color:rgba(246,241,234,.45);color:var(--cream)}
+.find .btn.coral{border-color:var(--coral)}
+.find small{opacity:.8;font-size:12.5px}
+.find small a,.find small button{color:var(--butter);background:none;border:0;padding:0;text-decoration:underline;font-size:inherit}
+.res{display:grid;gap:8px}
+.rs{background:var(--cream);color:var(--ink);border-radius:12px;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.rs .meta{font-size:13px}
+.rs .btn{border-color:var(--petrol);color:var(--petrol)}
+.rs .btn.coral{color:#fff;border-color:var(--coral)}
+.rs .btn[disabled]{opacity:.5;cursor:default}
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;width:min(720px,94vw);max-height:92vh;background:var(--cream);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(22,35,43,.55)}
+.mh{padding:22px 26px 6px}
+form.mf{padding:0 26px 22px;display:grid;gap:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fld{display:grid;gap:5px}
+.fld>span,.lbl{font:700 11.5px 'DM Sans';text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.fld input,.fld select,.fld textarea{padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);width:100%}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--petrol);outline:none}
+.fld textarea{min-height:90px;resize:vertical}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw label{cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw span{display:inline-block;border:1.5px solid var(--line);background:var(--paper);padding:7px 16px;border-radius:999px;font-weight:700;font-size:13.5px}
+.sw input:checked+span{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.sw input.no:checked+span{background:var(--coral);border-color:var(--coral)}
+.sw input:focus-visible+span{outline:2px solid var(--coral);outline-offset:2px}
+.soc{display:grid;gap:8px}
+.sr{display:grid;grid-template-columns:130px 1fr;gap:10px;align-items:center}
+.sr label.ck{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+.sr input[type=checkbox]{width:18px;height:18px;accent-color:var(--coral)}
+.sr input[type=text]{padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);width:100%}
+.sr input[type=text]:disabled{opacity:.4}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;padding-top:6px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--cream);padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s;font-weight:500;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(--muted);text-align:center}
+@media(max-width:760px){
+.wrap{padding:0 16px}.stats{grid-template-columns:repeat(2,1fr);gap:18px}.tip{display:none}
+.card-h{grid-template-columns:auto 1fr}.card-h .tags{grid-column:2;justify-content:flex-start}
+.card-b{grid-template-columns:1fr;padding-left:18px}.g2{grid-template-columns:1fr}.fg>label.t{width:100%}
+.top .actions{margin-left:0}.sr{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top">
+  <svg viewBox="0 0 420 200" aria-label="Fizz." role="img"><g fill="#F6F1EA"><rect width="40" height="200"/><rect width="92" height="36"/><rect y="84" width="82" height="34"/><rect x="106" width="40" height="200"/><path d="M160 0H256V36L212 164H256V200H160V164L204 36H160Z"/><path d="M270 0H366V36L322 164H366V200H270V164L314 36H270Z"/></g><rect x="380" y="160" width="40" height="40" fill="#E06A4E"/></svg>
+  <span class="sub">İşletme takip</span>
+  <div class="actions">
+   <button class="btn" id="bExport">JSON yedek al</button>
+   <button class="btn" id="bCsv">CSV indir</button>
+   <button class="btn" id="bImport">İçe aktar</button>
+   <button class="btn coral" id="bNew">+ Yeni işletme</button>
+   <input type="file" id="file" accept=".json,.csv,application/json,text/csv" hidden>
+  </div>
+ </div>
+ <div class="stats" id="stats"></div>
+</div></header>
+
+<main class="wrap">
+ <section class="find" aria-label="Haritada ara">
+  <h3>Haritada ara, otomatik ekle</h3>
+  <form class="row" id="findForm"><input id="fq" placeholder="İşletme adı + konum, örn. Kafe Prizren Priştine" aria-label="İşletme adı ve konum"><button class="btn coral" id="fgo">Ara</button></form>
+  <div class="res" id="fres"></div>
+  <small id="fnote"></small>
+ </section>
+ <div class="bar">
+  <div class="row">
+   <div class="search"><input id="q" type="search" placeholder="İsim, kategori, telefon, adres veya not ara…" aria-label="Ara"></div>
+   <select id="cat" aria-label="Kategori"></select>
+   <select id="sort" aria-label="Sırala">
+    <option value="heat">Sırala: Sıcak lead önce</option>
+    <option value="new">Sırala: En yeni</option>
+    <option value="name">Sırala: A → Z</option>
+   </select>
+   <div class="seg" role="group" aria-label="Görünüm">
+    <button data-v="list" aria-pressed="true">Liste</button>
+    <button data-v="kanban" aria-pressed="false">Pano</button>
+   </div>
+   <select id="gb" aria-label="Pano gruplama" hidden>
+    <option value="status">Pano: Duruma göre</option>
+    <option value="matrix">Pano: Site × Sosyal</option>
+   </select>
+  </div>
+  <div class="filters" id="filters"></div>
+ </div>
+ <div class="count" id="count"></div>
+ <div id="view"></div>
+</main>
+<footer>Veriler bu tarayıcıda saklanır. Düzenli olarak “JSON yedek al” ile dosyaya kaydet.</footer>
+
+<dialog id="dlg">
+ <div class="mh"><h2 id="dtitle">Yeni işletme</h2></div>
+ <form class="mf" id="form" method="dialog">
+  <div class="g2">
+   <label class="fld"><span>İşletme adı *</span><input name="name" required></label>
+   <label class="fld"><span>Kategori</span><input name="category" list="cats" placeholder="Kafe, diş kliniği, berber…"><datalist id="cats"></datalist></label>
+   <label class="fld"><span>Telefon</span><input name="phone" type="tel"></label>
+   <label class="fld"><span>Şehir / Adres</span><input name="address"></label>
+  </div>
+  <label class="fld"><span>Google Maps linki</span><input name="maps" placeholder="https://maps.app.goo.gl/…"></label>
+  <div class="fld"><span class="lbl">Web sitesi</span>
+   <div class="sw" id="webSw">
+    <label><input type="radio" name="web" value="yes"><span>Var</span></label>
+    <label><input type="radio" name="web" value="no" class="no" checked><span>Yok</span></label>
+    <label><input type="radio" name="web" value="unk"><span>Bilinmiyor</span></label>
+   </div>
+   <input name="webUrl" placeholder="https://…" style="margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper)">
+  </div>
+  <div class="fld"><span class="lbl">Sosyal medya (işaretle = hesabı var)</span><div class="soc" id="soc"></div></div>
+  <div class="g2">
+   <label class="fld"><span>Durum</span><select name="status" id="stSel"></select></label>
+   <label class="fld"><span>Takip tarihi</span><input name="follow" type="date"></label>
+  </div>
+  <label class="fld"><span>Notlar</span><textarea name="notes" placeholder="Ne gördün? Hesap ne kadar aktif, site eski mi, kiminle konuştun…"></textarea></label>
+  <div class="mfoot">
+   <button type="button" class="btn" id="dCancel">Vazgeç</button>
+   <button type="submit" class="btn coral" id="dSave">Kaydet</button>
+  </div>
+ </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(()=>{
+const KEY='fizz-isletme-takip-v1';
+const SOCIALS=[['ig','Instagram'],['fb','Facebook'],['tt','TikTok'],['li','LinkedIn'],['yt','YouTube'],['x','X / Twitter'],['wa','WhatsApp Business']];
+const SN=Object.fromEntries(SOCIALS);
+const STATUS=[['yeni','Yeni'],['aranacak','Aranacak'],['ulasildi','Ulaşıldı'],['teklif','Teklif verildi'],['musteri','Müşteri'],['olumsuz','İlgilenmiyor']];
+const STN=Object.fromEntries(STATUS);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2));
+const safeUrl=u=>{u=(u||'').trim();if(!u)return'';return /^https?:\/\//i.test(u)?u:'https://'+u};
+let data=[];try{data=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+let st={q:'',cat:'',sort:'heat',view:'list',gb:'status',web:'',soc:'',plat:[],status:'',heat:'',open:null,edit:null};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){toast('Kaydedilemedi: tarayıcı depolaması dolu. JSON yedek al.')}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)}
+const socCount=b=>SOCIALS.filter(([k])=>b.soc&&b.soc[k]&&b.soc[k].has).length;
+const heat=b=>{const noW=b.web==='no',noS=socCount(b)===0;if(noW&&noS)return'hot';if(noW||noS)return'warm';return'cold'};
+const HN={hot:'Sıcak',warm:'Ilık',cold:'Soğuk'};
+const matrix=b=>{const w=b.web==='yes',s=socCount(b)>0;return w?(s?'ws':'wn'):(s?'ns':'nn')};
+const MX=[['nn','Site yok · Sosyal yok'],['ns','Site yok · Sosyal var'],['wn','Site var · Sosyal yok'],['ws','Site var · Sosyal var']];
+
+function filtered(){
+ const q=st.q.trim().toLocaleLowerCase('tr');
+ let r=data.filter(b=>{
+  if(q&&!([b.name,b.category,b.phone,b.address,b.notes,b.webUrl].join(' ').toLocaleLowerCase('tr').includes(q)))return false;
+  if(st.cat&&b.category!==st.cat)return false;
+  if(st.web&&b.web!==st.web)return false;
+  const sc=socCount(b);
+  if(st.soc==='none'&&sc!==0)return false;
+  if(st.soc==='any'&&sc===0)return false;
+  for(const p of st.plat){ // p like ig:yes / ig:no
+   const [k,v]=p.split(':');const has=!!(b.soc&&b.soc[k]&&b.soc[k].has);
+   if((v==='yes')!==has)return false}
+  if(st.status&&b.status!==st.status)return false;
+  if(st.heat&&heat(b)!==st.heat)return false;
+  return true});
+ const ho={hot:0,warm:1,cold:2};
+ if(st.sort==='name')r.sort((a,b)=>a.name.localeCompare(b.name,'tr'));
+ else if(st.sort==='new')r.sort((a,b)=>b.created-a.created);
+ else r.sort((a,b)=>ho[heat(a)]-ho[heat(b)]||b.created-a.created);
+ return r}
+
+function chips(label,items,cur,key,hot){
+ return `<div class="fg"><label class="t">${label}</label>${items.map(([v,t,n])=>`<button class="chip ${hot&&hot.includes(v)?'hot':''}" data-f="${key}" data-v="${esc(v)}" aria-pressed="${cur===v}">${esc(t)}${n!=null?` <i>${n}</i>`:''}</button>`).join('')}</div>`}
+function renderFilters(){
+ const cnt=fn=>data.filter(fn).length;
+ const plat=SOCIALS.map(([k,n])=>{const y=st.plat.includes(k+':yes'),no=st.plat.includes(k+':no');return{k,n,y,no}});
+ $('#filters').innerHTML=
+  chips('Web sitesi',[['','Hepsi'],['no','Sitesi yok',cnt(b=>b.web==='no')],['yes','Sitesi var',cnt(b=>b.web==='yes')],['unk','Bilinmiyor',cnt(b=>b.web==='unk')]],st.web,'web',['no'])+
+  chips('Sosyal medya',[['','Hepsi'],['none','Hiç hesabı yok',cnt(b=>socCount(b)===0)],['any','En az bir hesap',cnt(b=>socCount(b)>0)]],st.soc,'soc',['none'])+
+  `<div class="fg"><label class="t">Platform</label>${plat.map(p=>`<button class="chip hot" data-f="plat" data-v="${p.k}:no" aria-pressed="${p.no}">${esc(p.n)} yok</button><button class="chip" data-f="plat" data-v="${p.k}:yes" aria-pressed="${p.y}">${esc(p.n)} var</button>`).join('')}</div>`+
+  chips('Lead',[['','Hepsi'],['hot','Sıcak',cnt(b=>heat(b)==='hot')],['warm','Ilık',cnt(b=>heat(b)==='warm')],['cold','Soğuk',cnt(b=>heat(b)==='cold')]],st.heat,'heat',['hot'])+
+  chips('Durum',[['','Hepsi'],...STATUS.map(([k,n])=>[k,n,cnt(b=>b.status===k)])],st.status,'status')
+}
+function renderStats(){
+ const hot=data.filter(b=>heat(b)==='hot').length;
+ $('#stats').innerHTML=`<div class="stat"><b>${data.length}</b><span>İşletme</span></div>
+ <div class="stat hot"><b>${hot}</b><span>Sıcak lead</span></div>
+ <div class="stat"><b>${data.filter(b=>b.web==='no').length}</b><span>Sitesi yok</span></div>
+ <div class="stat"><b>${data.filter(b=>b.status==='musteri').length}</b><span>Müşteri</span></div>
+ <div class="tip">Sitesi de sosyal medyası da olmayan işletme, en sıcak lead’dir.</div>`}
+function renderCats(){
+ const cats=[...new Set(data.map(b=>b.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr'));
+ $('#cat').innerHTML='<option value="">Tüm kategoriler</option>'+cats.map(c=>`<option ${st.cat===c?'selected':''}>${esc(c)}</option>`).join('');
+ $('#cats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('')}
+
+function tagsOf(b){
+ const sc=socCount(b);
+ const w=b.web==='yes'?'<span class="tag yes">Site var</span>':b.web==='no'?'<span class="tag no">Site yok</span>':'<span class="tag">Site ?</span>';
+ const s=sc?`<span class="tag yes">${SOCIALS.filter(([k])=>b.soc[k]&&b.soc[k].has).map(([k])=>k.toUpperCase()).join(' · ')}</span>`:'<span class="tag no">Sosyal yok</span>';
+ return w+s}
+function card(b){
+ const open=st.open===b.id,h=heat(b);
+ const soc=SOCIALS.map(([k,n])=>{const s=b.soc&&b.soc[k];if(!s||!s.has)return`<li style="color:var(--muted)">${n}: yok</li>`;
+  const v=(s.url||'').trim();const href=/^https?:\/\//i.test(v)?v:'';
+  return `<li>${n}: ${v?(href?`<a href="${esc(href)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(v)):'var'}</li>`}).join('');
+ const tel=(b.phone||'').replace(/[^\d+]/g,'');
+ return `<article class="card ${open?'open':''}" data-id="${b.id}">
+ <button class="card-h" data-act="toggle" aria-expanded="${open}"><span class="heat ${h}" title="${HN[h]} lead"></span>
+  <span><span class="nm">${esc(b.name)}</span><br><span class="meta">${esc([b.category,b.address].filter(Boolean).join(' · ')||'—')}</span></span>
+  <span class="tags">${tagsOf(b)}<span class="tag st">${STN[b.status]||''}</span></span></button>
+ <div class="card-b">
+  <div><h4>İletişim</h4><ul><li>Telefon: ${b.phone?`<a href="tel:${esc(tel)}">${esc(b.phone)}</a>`:'—'}</li><li>Adres: ${esc(b.address||'—')}</li><li>${safeUrl(b.maps)?`<a href="${esc(safeUrl(b.maps))}" target="_blank" rel="noopener">Google Maps’te aç ↗</a>`:'Maps linki yok'}</li>${b.follow?`<li>Takip: ${esc(b.follow)}</li>`:''}</ul></div>
+  <div><h4>Web sitesi</h4><ul><li>${b.web==='yes'?(safeUrl(b.webUrl)?`<a href="${esc(safeUrl(b.webUrl))}" target="_blank" rel="noopener">${esc(b.webUrl)} ↗</a>`:'Var (link girilmemiş)'):b.web==='no'?'<b style="color:#b8452b">Sitesi yok</b>':'Bilinmiyor'}</li></ul></div>
+  <div><h4>Sosyal medya</h4><ul>${soc}</ul></div>
+  <div><h4>Notlar</h4><div class="notes">${esc(b.notes||'—')}</div></div>
+  <div class="card-act"><button class="btn sm" data-act="edit">Düzenle</button>
+   <select class="sm" data-act="status" aria-label="Durum">${STATUS.map(([k,n])=>`<option value="${k}" ${b.status===k?'selected':''}>${n}</option>`).join('')}</select>
+   <button class="btn sm danger" data-act="del" style="margin-left:auto">Sil</button></div>
+ </div></article>`}
+function kcard(b){return `<div class="kc" draggable="true" data-id="${b.id}" data-act="edit"><div><span class="heat ${heat(b)}" style="display:inline-block;margin-right:8px"></span><span class="nm">${esc(b.name)}</span></div><div class="meta">${esc(b.category||'')}</div><div class="tags">${tagsOf(b)}</div></div>`}
+
+function render(){
+ renderStats();renderCats();renderFilters();
+ const r=filtered();
+ $('#count').textContent=r.length===data.length?`${data.length} işletme`:`${r.length} / ${data.length} işletme gösteriliyor`;
+ $('#gb').hidden=st.view!=='kanban';
+ const v=$('#view');
+ if(!data.length){v.innerHTML=`<div class="empty"><h2>Henüz işletme yok</h2><p>Google’da bulduğun ilk işletmeyi ekle.</p><button class="btn coral" data-act="new">+ Yeni işletme</button></div>`;return}
+ if(!r.length){v.innerHTML=`<div class="empty"><h2>Eşleşme yok</h2><p>Filtreleri biraz gevşet.</p><button class="btn" data-act="clear">Filtreleri temizle</button></div>`;return}
+ if(st.view==='list'){v.innerHTML=`<div class="list">${r.map(card).join('')}</div>`}
+ else{
+  const cols=st.gb==='status'?STATUS:MX;
+  const key=st.gb==='status'?(b=>b.status):matrix;
+  v.innerHTML=`<div class="board">${cols.map(([k,n])=>{const items=r.filter(b=>key(b)===k);return `<section class="col" data-col="${k}"><h3>${n}<span>${items.length}</span></h3>${items.map(kcard).join('')}</section>`}).join('')}</div>`}
+}
+function persist(){save();render()}
+
+/* events */
+document.addEventListener('click',e=>{
+ const f=e.target.closest('[data-f]');
+ if(f){const k=f.dataset.f,v=f.dataset.v;
+  if(k==='plat'){const i=st.plat.indexOf(v);if(i>=0)st.plat.splice(i,1);else{st.plat=st.plat.filter(x=>x.split(':')[0]!==v.split(':')[0]);st.plat.push(v)}}
+  else st[k]=(st[k]===v?'':v);
+  return render()}
+ const sg=e.target.closest('.seg button');if(sg){st.view=sg.dataset.v;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===sg));return render()}
+ const a=e.target.closest('[data-act]');if(!a)return;
+ const el=a.closest('[data-id]');const b=el&&data.find(x=>x.id===el.dataset.id);
+ switch(a.dataset.act){
+  case'toggle':st.open=st.open===b.id?null:b.id;render();break;
+  case'edit':openForm(b);break;
+  case'new':openForm();break;
+  case'del':if(confirm(`“${b.name}” silinsin mi?`)){data=data.filter(x=>x!==b);persist();toast('Silindi')}break;
+  case'clear':Object.assign(st,{q:'',cat:'',web:'',soc:'',plat:[],status:'',heat:''});$('#q').value='';render();break}
+});
+document.addEventListener('change',e=>{
+ if(e.target.dataset.act==='status'){const b=data.find(x=>x.id===e.target.closest('[data-id]').dataset.id);b.status=e.target.value;persist()}});
+$('#q').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('#cat').addEventListener('change',e=>{st.cat=e.target.value;render()});
+$('#sort').addEventListener('change',e=>{st.sort=e.target.value;render()});
+$('#gb').addEventListener('change',e=>{st.gb=e.target.value;render()});
+$('#bNew').onclick=()=>openForm();
+/* drag & drop */
+let dragId=null;
+document.addEventListener('dragstart',e=>{const k=e.target.closest&&e.target.closest('.kc');if(!k)return;dragId=k.dataset.id;k.classList.add('drag');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
+document.addEventListener('dragend',e=>{document.querySelectorAll('.drag,.over').forEach(x=>x.classList.remove('drag','over'))});
+document.addEventListener('dragover',e=>{const c=e.target.closest&&e.target.closest('.col');if(c&&dragId){e.preventDefault();document.querySelectorAll('.over').forEach(x=>x!==c&&x.classList.remove('over'));c.classList.add('over')}});
+document.addEventListener('drop',e=>{const c=e.target.closest&&e.target.closest('.col');if(!c||!dragId)return;e.preventDefault();
+ const b=data.find(x=>x.id===dragId);dragId=null;if(!b)return;
+ if(st.gb==='status'){b.status=c.dataset.col;persist()}
+ else{const m=c.dataset.col;b.web=m[0]==='w'?'yes':'no';if(m[1]==='n'){SOCIALS.forEach(([k])=>{if(b.soc[k])b.soc[k].has=false})}else if(socCount(b)===0){b.soc.ig={has:true,url:''}}persist();toast('Site/sosyal durumu güncellendi')}});
+
+/* form */
+const dlg=$('#dlg'),form=$('#form');
+$('#soc').innerHTML=SOCIALS.map(([k,n])=>`<div class="sr"><label class="ck"><input type="checkbox" name="s_${k}"> ${n}</label><input type="text" name="u_${k}" placeholder="@kullanıcı veya link" disabled></div>`).join('');
+$('#stSel').innerHTML=STATUS.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');
+$('#soc').addEventListener('change',e=>{if(e.target.type==='checkbox'){const t=form.elements['u_'+e.target.name.slice(2)];t.disabled=!e.target.checked;if(e.target.checked)t.focus()}});
+function syncWeb(){form.elements.webUrl.disabled=form.elements.web.value!=='yes'}
+$('#webSw').addEventListener('change',syncWeb);
+function openForm(b){
+ st.edit=b?b.id:null;form.reset();
+ $('#dtitle').textContent=b?'İşletmeyi düzenle':'Yeni işletme';
+ const E=form.elements;
+ E.name.value=b?.name||'';E.category.value=b?.category||'';E.phone.value=b?.phone||'';E.address.value=b?.address||'';E.maps.value=b?.maps||'';
+ E.web.value=b?.web||'no';E.webUrl.value=b?.webUrl||'';E.status.value=b?.status||'yeni';E.follow.value=b?.follow||'';E.notes.value=b?.notes||'';
+ SOCIALS.forEach(([k])=>{const s=b?.soc?.[k];E['s_'+k].checked=!!s?.has;E['u_'+k].value=s?.url||'';E['u_'+k].disabled=!s?.has});
+ syncWeb();dlg.showModal();E.name.focus()}
+$('#dCancel').onclick=()=>dlg.close();
+form.addEventListener('submit',e=>{
+ e.preventDefault();const E=form.elements;
+ const o={name:E.name.value.trim(),category:E.category.value.trim(),phone:E.phone.value.trim(),address:E.address.value.trim(),maps:E.maps.value.trim(),
+  web:E.web.value,webUrl:E.web.value==='yes'?E.webUrl.value.trim():'',status:E.status.value,follow:E.follow.value,notes:E.notes.value.trim(),soc:{}};
+ if(!o.name)return;
+ SOCIALS.forEach(([k])=>o.soc[k]={has:E['s_'+k].checked,url:E['u_'+k].value.trim()});
+ if(st.edit){Object.assign(data.find(x=>x.id===st.edit),o);toast('Güncellendi')}
+ else{o.id=uid();o.created=Date.now();data.unshift(o);st.open=o.id;toast('Eklendi')}
+ dlg.close();persist()});
+
+/* export / import */
+function dl(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+const stamp=()=>new Date().toISOString().slice(0,10);
+$('#bExport').onclick=()=>{dl(`fizz-isletmeler-${stamp()}.json`,JSON.stringify({app:'fizz-isletme-takip',version:1,items:data},null,2),'application/json');toast('JSON indirildi')};
+const csvq=v=>{v=String(v??'');return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+const HEAD=['Ad','Kategori','Telefon','Adres','Maps','Web','Web URL','Durum','Takip','Notlar',...SOCIALS.map(([,n])=>n)];
+$('#bCsv').onclick=()=>{
+ const rows=[HEAD,...data.map(b=>[b.name,b.category,b.phone,b.address,b.maps,b.web==='yes'?'Var':b.web==='no'?'Yok':'Bilinmiyor',b.webUrl,STN[b.status],b.follow,b.notes,...SOCIALS.map(([k])=>b.soc[k]?.has?(b.soc[k].url||'Var'):'Yok')])];
+ dl(`fizz-isletmeler-${stamp()}.csv`,'﻿'+rows.map(r=>r.map(csvq).join(',')).join('\r\n'),'text/csv;charset=utf-8');toast('CSV indirildi')};
+function parseCsv(t){t=t.replace(/^﻿/,'');const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;else if(ch===','||ch===';'){r.push(c);c=''}
+  else if(ch==='\n'){r.push(c);rows.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}
+ if(c||r.length){r.push(c);rows.push(r)}return rows}
+function normItem(o){const soc={};SOCIALS.forEach(([k])=>{const s=o.soc&&o.soc[k];soc[k]={has:!!(s&&s.has),url:(s&&s.url)||''}});
+ return{id:o.id||uid(),created:o.created||Date.now(),name:String(o.name||'').trim(),category:o.category||'',phone:o.phone||'',address:o.address||'',maps:o.maps||'',
+  web:['yes','no','unk'].includes(o.web)?o.web:'unk',webUrl:o.webUrl||'',status:STN[o.status]?o.status:'yeni',follow:o.follow||'',notes:o.notes||'',soc}}
+$('#bImport').onclick=()=>$('#file').click();
+$('#file').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const t=await f.text();let items;
+  if(/\.csv$/i.test(f.name)){const rows=parseCsv(t),h=rows.shift().map(x=>x.trim());const ix=n=>h.indexOf(n);
+   items=rows.filter(r=>r.some(x=>x.trim())).map(r=>{const g=n=>(r[ix(n)]||'').trim();const web=g('Web').toLocaleLowerCase('tr');
+    const soc={};SOCIALS.forEach(([k,n])=>{const v=g(n);soc[k]={has:!!v&&!/^(yok|no|-)$/i.test(v),url:/^(var|yok)$/i.test(v)?'':v}});
+    const stl=STATUS.find(([,n])=>n===g('Durum'));
+    return{name:g('Ad'),category:g('Kategori'),phone:g('Telefon'),address:g('Adres'),maps:g('Maps'),web:web==='var'?'yes':web==='yok'?'no':'unk',webUrl:g('Web URL'),status:stl?stl[0]:'yeni',follow:g('Takip'),notes:g('Notlar'),soc}})}
+  else{const j=JSON.parse(t);items=Array.isArray(j)?j:j.items}
+  items=items.map(normItem).filter(x=>x.name);
+  if(!items.length)throw 0;
+  const replace=data.length&&confirm(`${items.length} kayıt bulundu.\n\nTamam = mevcut listeyi bununla DEĞİŞTİR\nİptal = mevcut listeye EKLE`);
+  if(replace)data=items;else{const ids=new Set(data.map(x=>x.id));items.forEach(x=>{if(ids.has(x.id))x.id=uid()});data=[...items,...data]}
+  persist();toast(`${items.length} işletme alındı`)}
+ catch(err){toast('Dosya okunamadı. JSON veya Fizz CSV bekleniyor.')}});
+
+
+/* ---- harita araması ---- */
+const GK='fizz-google-key';
+const TRCAT={cafe:'Kafe',restaurant:'Restoran',fast_food:'Fast food',bar:'Bar',pub:'Pub',bakery:'Fırın',dentist:'Diş kliniği',clinic:'Klinik',doctors:'Doktor',hairdresser:'Kuaför',barber:'Berber',beauty:'Güzellik salonu',pharmacy:'Eczane',hotel:'Otel',gym:'Spor salonu',fitness_centre:'Spor salonu',clothes:'Butik',shop:'Mağaza',supermarket:'Market',confectionery:'Pastane',ice_cream:'Dondurma'};
+const fq=$('#fq'),fres=$('#fres'),fnote=$('#fnote');
+let found=[];
+function noteTxt(){const k=localStorage.getItem(GK);
+ fnote.innerHTML=k?'Kaynak: Google Places (anahtarın kayıtlı; site var/yok bilgisi güvenilir). <button type="button" id="gKey">Anahtarı değiştir/kaldır</button>'
+ :'Kaynak: OpenStreetMap (ücretsiz, anahtar gerekmez). Küçük işletmeler eksik olabilir ve site “bilinmiyor” gelir. Daha eksiksiz sonuç için <button type="button" id="gKey">Google Places anahtarı ekle</button>'}
+noteTxt();
+fnote.addEventListener('click',e=>{if(e.target.id!=='gKey')return;
+ const v=prompt('Google Places API (New) anahtarını yapıştır. Boş bırakıp Tamam dersen kaldırılır.',localStorage.getItem(GK)||'');
+ if(v===null)return;v.trim()?localStorage.setItem(GK,v.trim()):localStorage.removeItem(GK);noteTxt();toast(v.trim()?'Anahtar kaydedildi':'Anahtar kaldırıldı')});
+async function searchGoogle(q,key){
+ const r=await fetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':key,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.internationalPhoneNumber,places.websiteUri,places.googleMapsUri,places.primaryTypeDisplayName'},body:JSON.stringify({textQuery:q,languageCode:'tr',pageSize:8})});
+ if(!r.ok)throw new Error('Google '+r.status);
+ const j=await r.json();
+ return (j.places||[]).map(p=>({name:p.displayName?.text||'',category:p.primaryTypeDisplayName?.text||'',phone:p.internationalPhoneNumber||p.nationalPhoneNumber||'',address:p.formattedAddress||'',maps:p.googleMapsUri||'',web:p.websiteUri?'yes':'no',webUrl:p.websiteUri||'',soc:{}}))}
+async function searchOsm(q){
+ const u='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=8&accept-language=tr&q='+encodeURIComponent(q);
+ const r=await fetch(u);if(!r.ok)throw new Error('OSM '+r.status);
+ const j=await r.json();
+ return j.map(p=>{const x=p.extratags||{},nm=p.name||p.display_name.split(',')[0];
+  const web=x.website||x['contact:website']||'',ph=x.phone||x['contact:phone']||x['contact:mobile']||'';
+  const soc={};const ig=x['contact:instagram']||x.instagram,fb=x['contact:facebook']||x.facebook,tt=x['contact:tiktok'];
+  if(ig)soc.ig={has:true,url:ig};if(fb)soc.fb={has:true,url:fb};if(tt)soc.tt={has:true,url:tt};
+  return{name:nm,category:TRCAT[p.type]||TRCAT[x.shop]||(p.category==='amenity'||p.category==='shop'||p.category==='tourism'?String(p.type).replace(/_/g,' '):''),
+   phone:ph,address:p.display_name.split(',').slice(1).join(',').trim(),
+   maps:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(nm+' '+p.lat+','+p.lon),
+   web:web?'yes':'unk',webUrl:web,soc}})}
+function resHtml(){
+ if(!found.length)return'';
+ return found.map((p,i)=>{const dup=data.some(b=>b.name.toLocaleLowerCase('tr')===p.name.toLocaleLowerCase('tr')&&(b.address===p.address||(b.phone&&b.phone===p.phone)));
+  return `<div class="rs"><div><b>${esc(p.name)}</b> <span class="meta">${esc(p.category)}</span><div class="meta">${esc(p.address)}${p.phone?' · '+esc(p.phone):''} · ${p.web==='yes'?'Site var':p.web==='no'?'Site yok':'Site bilinmiyor'}</div></div>
+  <button class="btn sm ${dup?'':'coral'}" data-fadd="${i}" ${dup?'disabled':''}>${dup?'Zaten ekli':'+ Ekle'}</button></div>`}).join('')}
+$('#findForm').addEventListener('submit',async e=>{
+ e.preventDefault();const q=fq.value.trim();if(!q)return;
+ fres.innerHTML='<div class="rs"><span>Aranıyor…</span></div>';
+ try{const k=localStorage.getItem(GK);found=k?await searchGoogle(q,k):await searchOsm(q);
+  fres.innerHTML=found.length?resHtml():'<div class="rs"><span>Sonuç bulunamadı. Adı ve şehri farklı yazmayı dene, ya da elle ekle.</span></div>'}
+ catch(err){found=[];fres.innerHTML=`<div class="rs"><span>Arama başarısız (${esc(err.message)}). İnternet bağlantını${localStorage.getItem(GK)?' ve API anahtarını':''} kontrol et.</span></div>`}});
+fres.addEventListener('click',e=>{const bt=e.target.closest('[data-fadd]');if(!bt)return;
+ const p=found[+bt.dataset.fadd];const o=normItem({...p,status:'yeni',notes:'Haritadan otomatik eklendi ('+(localStorage.getItem(GK)?'Google':'OpenStreetMap')+'). Bilgileri kontrol et.'});
+ data.unshift(o);st.open=o.id;persist();fres.innerHTML=resHtml();toast(`“${o.name}” eklendi`)});
+
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+render();
+})();
+</script>
+</body>
+</html>
