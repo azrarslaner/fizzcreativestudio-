@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PATHS, isLang } from "@/lib/i18n";
 import { buildMetadata } from "@/lib/seo";
-import { EMAIL, INSTAGRAM, INSTAGRAM_URL, contactPage, aboutPage, seo } from "@/lib/content";
+import { GOOGLE_REVIEW_URL, PHONE, PHONE_TEL, EMAIL, INSTAGRAM, INSTAGRAM_URL, contactPage, aboutPage, seo } from "@/lib/content";
 import ContactForm from "@/components/ContactForm";
 import Deco from "@/components/Deco";
 import { Gouache, HandArrow, Sparks } from "@/components/Art";
@@ -33,8 +33,16 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
             </li>
             <li>
+              <Icon name="phone" size={26} />
+              <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>
+            </li>
+            <li>
               <Icon name="insta" size={26} />
               <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">@{INSTAGRAM}</a>
+            </li>
+            <li>
+              <Icon name="star" size={26} />
+              <a href={GOOGLE_REVIEW_URL} target="_blank" rel="noopener noreferrer">{c.review[lang]}</a>
             </li>
             <li>
               <Icon name="pin" size={26} />

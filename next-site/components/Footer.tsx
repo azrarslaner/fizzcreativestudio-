@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { PATHS, href, type Lang } from "@/lib/i18n";
 import { localPages } from "@/lib/local";
-import { EMAIL, INSTAGRAM, INSTAGRAM_URL, common } from "@/lib/content";
+import { PHONE, PHONE_TEL, EMAIL, INSTAGRAM, INSTAGRAM_URL, common } from "@/lib/content";
 
 export default function Footer({ lang }: { lang: Lang }) {
   const f = common.footer;
@@ -31,6 +31,7 @@ export default function Footer({ lang }: { lang: Lang }) {
               @{INSTAGRAM}
             </a>
             <a href={`mailto:${EMAIL}`}>{f.email[lang]}</a>
+            <a href={`tel:${PHONE_TEL}`}>{PHONE}</a>
             <Link href={href(lang, PATHS.contact)}>{common.nav.contact[lang]}</Link>
           </div>
           <div>

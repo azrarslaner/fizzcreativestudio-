@@ -8,6 +8,9 @@ import { t, tl } from "./i18n";
 export const EMAIL = "fizzcreativestudio@gmail.com";
 export const INSTAGRAM = "fizz.creativestudio";
 export const INSTAGRAM_URL = "https://www.instagram.com/fizz.creativestudio/";
+export const PHONE = "0531 268 25 67";
+export const PHONE_TEL = "+905312682567";
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CeSTldga15jmEBM/review";
 
 export const common = {
   skip: t("İçeriğe geç", "Skip to content", "Kalo te përmbajtja"),
@@ -558,6 +561,7 @@ export const contactPage = {
     "Na shkruani për biznesin, qytetin dhe çka nuk po funksionon ende. Do t'ju përgjigjemi brenda një dite pune me një ide të parë të sinqertë. Mund të shkruani turqisht, anglisht ose shqip.",
   ),
   direct: t("Doğrudan yazın", "Write directly", "Shkruani direkt"),
+  review: t("Google'da bizi değerlendirin", "Review us on Google", "Vlerësoni na në Google"),
   form: {
     name: t("Ad soyad", "Full name", "Emri dhe mbiemri"),
     email: t("E-posta", "Email", "Email"),
