@@ -4,6 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import { PATHS, href, type Lang } from "@/lib/i18n";
 import { EMAIL, contactPage } from "@/lib/content";
 
+// Copy of every enquiry also goes to the internal panel (Firestore, create-only rule). Public web key by design.
+const PANEL_URL =
+  "https://firestore.googleapis.com/v1/projects/fizz-takip/databases/(default)/documents/talepler?key=AIzaSyDKrTa4UE51XYf_KEB5TolGhnpueygXXtE";
+function sendToPanel(p: { name: string; email: string; phone: string; brand: string; message: string; interests: string[]; lang: string; website: string }) {
+  if (p.website) return;
+  const str = (v: string, n: number) => ({ stringValue: v.slice(0, n) });
+  const message = [p.message, p.brand ? `Marka: ${p.brand}` : "", `Dil: ${p.lang}`].filter(Boolean).join("\n\n");
+  fetch(PANEL_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
+    body: JSON.stringify({
+      fields: {
+        name: str(p.name, 100),
+        email: str(p.email, 200),
+        phone: str(p.phone, 60),
+        service: str(p.interests.join(", "), 200),
+        message: str(message, 2800),
+        source: { stringValue: "site" },
+        status: { stringValue: "yeni" },
+        created: { integerValue: String(Date.now()) },
+      },
+    }),
+  }).catch(() => {});
+}
+
 type Errors = Partial<Record<"name" | "email" | "message" | "consent", string>>;
 type Status = "idle" | "sending" | "ok" | "notConfigured" | "failed";
 
@@ -82,6 +108,7 @@ export default function ContactForm({ lang }: { lang: Lang }) {
             body: JSON.stringify(payload),
           });
       if (res.ok) {
+        sendToPanel({ ...payload, interests: picked });
         setStatus("ok");
         formRef.current?.reset();
         setPicked([]);

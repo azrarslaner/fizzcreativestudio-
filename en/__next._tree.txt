@@ -11,4 +11,4 @@
 :HL["/assets/hero/founders-collage.webp","image",{"fetchPriority":"high"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"lang","t":"d","k":"en","s":[]},"h":65648,"c":"$Q2"}]]
-0:{"b":"9vwwVkkdOetyitRvrQaFn","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"CQOuy3lpYQtnQymd45xBW","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
