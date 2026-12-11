@@ -8,6 +8,10 @@ Options -Indexes -MultiViews
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# Block source/repo files that Git deploy also copies
+RewriteRule ^(next-site|\.github|\.git)(/|$) - [F,L]
+RewriteRule ^(CNAME|\.nojekyll)$ - [F,L]
+
 # https + non-www (canonical is https://fizzcreativestudio.com)
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
