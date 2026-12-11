@@ -762,7 +762,7 @@ const dlg=$('#cdlg'),cform=$('#cform');let cur=null;
 function listFor(t){return t==='names'?[...store.musteriler.map(x=>x.name),...C.biz().map(b=>b.name)]:t==='cats'?[...new Set(store.finans.map(r=>r.category).filter(Boolean)),'Araçlar / abonelikler','Reklam bütçesi','Ofis','Vergi / muhasebe','Maaş / ödeme','Ekipman']:[]}
 function openForm(k,r){const c=COLL[k];cur={k,id:r?r.id:null};const v=r||c.def();
  $('#ctitle').textContent=(r?'Düzenle: ':'Yeni ')+c.single.toLowerCase();
- cform.querySelector('.cf').innerHTML=c.fields.map(([key,lab,type,req,opt])=>{const val=v[key]??'';let inp;
+ cform.querySelector('.cf').innerHTML=c.fields.map(([key,lab,type,req0,opt0])=>{let req=req0,opt=opt0;if(type==='select'||type==='ref'){opt=req0;req=0}const val=v[key]??'';let inp;
   if(type==='textarea')inp=`<textarea name="${key}" rows="${key==='items'?5:3}">${esc(val)}</textarea>`;
   else if(type==='select'||type==='status'){const o=type==='status'?c.status:opt;inp=`<select name="${key}">${o.map(([a,b])=>`<option value="${a}" ${val===a?'selected':''}>${b}</option>`).join('')}</select>`}
   else if(type==='ref')inp=`<select name="${key}"><option value="">—</option>${store[opt].map(x=>`<option value="${x.id}" ${val===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select>`;
