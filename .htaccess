@@ -1,0 +1,44 @@
+# Fizz. Creative Studio — Hostinger (LiteSpeed/Apache) config for the Next.js static export.
+# GitHub Pages served /x as x.html automatically; here we do it ourselves.
+
+DirectoryIndex index.html
+DirectorySlash Off
+Options -Indexes -MultiViews
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# https + non-www (canonical is https://fizzcreativestudio.com)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://fizzcreativestudio.com%{REQUEST_URI} [L,R=301]
+
+# /x/ -> /x  (but keep real folders that have an index.html, e.g. /isletme-takip/)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)/$ /$1 [L,R=301]
+
+# /x -> x.html  (about, services, /en, /sq, sakarya-* pages ...)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+
+# real folder with index.html (e.g. /isletme-takip) -> add slash so relative assets work
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.+[^/])$ /$1/ [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+# Caching: hashed Next assets are immutable, HTML always revalidates
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|txt|xml)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(js|css|woff2|webp|avif|png|jpg|jpeg|svg|mp4)$">
+Header set Cache-Control "public, max-age=31536000"
+</FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive Off
+</IfModule>
