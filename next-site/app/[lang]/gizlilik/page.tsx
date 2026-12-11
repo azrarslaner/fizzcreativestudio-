@@ -19,7 +19,6 @@ export default async function PrivacyPage({ params }: { params: Promise<{ lang: 
       <div className="wrap prose">
         <p className="eyebrow coral">{p.eyebrow[lang]}</p>
         <h1 className="display-h">{p.title[lang]}</h1>
-        <p className="draft">{p.draft[lang]}</p>
         {p.sections.map((s) => (
           <div key={s.h.en}>
             <h2>{s.h[lang]}</h2>

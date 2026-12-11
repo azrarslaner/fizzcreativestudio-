@@ -610,11 +610,6 @@ export const contactPage = {
 export const privacyPage = {
   eyebrow: t("Gizlilik", "Privacy", "Privatësia"),
   title: t("Gizlilik bildirimi.", "Privacy notice.", "Njoftimi i privatësisë."),
-  draft: t(
-    "TASLAK: Bu metin yayımdan önce Fizz. tarafından gözden geçirilip onaylanmalıdır.",
-    "DRAFT: this text must be reviewed and approved by Fizz. before launch.",
-    "DRAFT: ky tekst duhet të rishikohet dhe miratohet nga Fizz. para publikimit.",
-  ),
   sections: [
     {
       h: t("Kimiz", "Who we are", "Kush jemi"),
@@ -627,9 +622,9 @@ export const privacyPage = {
     {
       h: t("Hangi bilgileri alıyoruz", "What we collect", "Çfarë mbledhim"),
       p: t(
-        "İletişim formunda yazdığınız bilgileri: ad soyad, e-posta, marka adı, ilgilendiğiniz hizmetler, mesajınız ve verdiyseniz telefon numaranız. Sitede şu anda analitik ya da reklam çerezi kullanmıyoruz.",
-        "Only what you type in the contact form: name, email, brand name, services you are interested in, your message and, if you give it, a phone number. The site currently uses no analytics or advertising cookies.",
-        "Vetëm atë që shkruani në formën e kontaktit: emri, email, emri i brendit, shërbimet, mesazhi dhe, nëse e jepni, telefoni. Faqja aktualisht nuk përdor cookie analitike apo reklamash.",
+        "İletişim formunda yazdığınız bilgileri: ad soyad, e-posta, marka adı, ilgilendiğiniz hizmetler, mesajınız ve verdiyseniz telefon numaranız. Sitede şu anda analitik ya da reklam çerezi kullanmıyoruz. Form e-posta ile bize iletilir (FormSubmit hizmeti üzerinden) ve ekibimizin iç panelinde (Google Firebase) saklanır; yalnızca Fizz. ekibi erişebilir.",
+        "Only what you type in the contact form: name, email, brand name, services you are interested in, your message and, if you give it, a phone number. The site currently uses no analytics or advertising cookies. The form is sent to us by email (through the FormSubmit service) and stored in our internal team panel (Google Firebase); only the Fizz. team can access it.",
+        "Vetëm atë që shkruani në formën e kontaktit: emri, email, emri i brendit, shërbimet, mesazhi dhe, nëse e jepni, telefoni. Faqja aktualisht nuk përdor cookie analitike apo reklamash. Forma na dërgohet me email (përmes shërbimit FormSubmit) dhe ruhet në panelin tonë të brendshëm (Google Firebase); vetëm ekipi i Fizz. ka qasje.",
       ),
     },
     {
@@ -643,9 +638,9 @@ export const privacyPage = {
     {
       h: t("Ne kadar saklıyoruz", "How long we keep it", "Sa i ruajmë"),
       p: t(
-        "[Saklama süresi yayımdan önce Fizz. tarafından belirlenecek.]",
-        "[Retention period to be set by Fizz. before launch.]",
-        "[Afati i ruajtjes do të caktohet nga Fizz. para publikimit.]",
+        "İletişim talepleri en fazla 24 ay saklanır, sonra silinir. Birlikte çalışırsak, sözleşme ve fatura bilgileri yasal saklama süresi boyunca tutulur.",
+        "Enquiries are kept for up to 24 months and then deleted. If we work together, contract and invoice details are kept for the legal retention period.",
+        "Kërkesat ruhen deri në 24 muaj dhe pastaj fshihen. Nëse punojmë bashkë, të dhënat e kontratës dhe faturës ruhen sipas afatit ligjor.",
       ),
     },
     {
@@ -714,6 +709,6 @@ export const seo = {
   },
   privacy: {
     title: t("Gizlilik | Fizz. Creative Studio", "Privacy | Fizz. Creative Studio", "Privatësia | Fizz. Creative Studio"),
-    desc: t("Fizz. gizlilik bildirimi (taslak).", "Fizz. privacy notice (draft).", "Njoftimi i privatësisë i Fizz. (draft)."),
+    desc: t("Fizz. gizlilik bildirimi.", "Fizz. privacy notice.", "Njoftimi i privatësisë i Fizz."),
   },
 };
