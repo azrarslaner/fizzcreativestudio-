@@ -174,10 +174,16 @@ footer{padding:30px 0 40px;font:italic 18px 'Instrument Serif',serif;color:var(-
 .mn input{padding:9px 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper)}
 .cf{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cf .full{grid-column:1/-1}
 @media(max-width:760px){.cf{grid-template-columns:1fr}.bar-r{grid-template-columns:100px 1fr auto}.h2{font-size:28px}}
+body.locked>header,body.locked>main,body.locked>footer,body.locked>dialog{display:none!important}
+#gate{position:fixed;inset:0;background:var(--petrol);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+body.locked #gate{display:flex}
+.gbox{color:var(--cream);text-align:center;display:grid;gap:16px;justify-items:center;max-width:380px}
+.gbox h1{font:400 40px/1 Anton,sans-serif;text-transform:uppercase}.gbox p{font:italic 20px 'Instrument Serif',serif;opacity:.9}
+.grow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.gbox .btn:not(.coral){color:var(--cream);border-color:rgba(246,241,234,.5)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
 <header><div class="wrap">
  <div class="top">
   <svg viewBox="0 0 420 200" aria-label="Fizz." role="img"><g fill="#F6F1EA"><rect width="40" height="200"/><rect width="92" height="36"/><rect y="84" width="82" height="34"/><rect x="106" width="40" height="200"/><path d="M160 0H256V36L212 164H256V200H160V164L204 36H160Z"/><path d="M270 0H366V36L322 164H366V200H270V164L314 36H270Z"/></g><rect x="380" y="160" width="40" height="40" fill="#E06A4E"/></svg>
@@ -310,6 +316,7 @@ service cloud.firestore {
 </dialog>
 <dialog id="sdlg2"><div class="mh"><h2 id="sTitle"></h2></div><div class="mf"><label class="fld"><span>Alıcı</span><select id="sRec"></select></label><label class="fld"><span>Mesaj (göndermeden önce düzenleyebilirsin)</span><textarea id="sBody" rows="9"></textarea></label><div class="mfoot" style="flex-wrap:wrap"><button type="button" class="btn" id="sCancel">Kapat</button><button type="button" class="btn" id="sCopy">Kopyala</button><button type="button" class="btn" id="sMail">E-posta</button><button type="button" class="btn coral" id="sWa">WhatsApp’ta aç</button></div></div></dialog>
 <dialog id="cdlg"><div class="mh"><h2 id="ctitle"></h2></div><form class="mf" id="cform" method="dialog"><div class="cf"></div><div class="mfoot"><button type="button" class="btn" id="cCancel">Vazgeç</button><button type="submit" class="btn coral">Kaydet</button></div></form></dialog>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gbox"><svg viewBox="0 0 420 200" aria-hidden="true" style="height:44px"><g fill="#F6F1EA"><rect width="40" height="200"/><rect width="92" height="36"/><rect y="84" width="82" height="34"/><rect x="106" width="40" height="200"/><rect x="160" width="96" height="36"/></g></svg><h1 id="gt">Fizz. Panel</h1><p id="gmsg">Bağlanıyor…</p><div class="grow"><button class="btn coral" id="gIn" hidden>Google ile giriş yap</button><button class="btn" id="gOut" hidden>Başka hesapla dene</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -590,7 +597,7 @@ function parseCfg(t){const m=t.match(/\{[\s\S]*\}/);if(!m)throw 0;
  const x=m[0].replace(/^\s*\/\/.*$/gm,'').replace(/'/g,'"').replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g,'$1"$2":').replace(/,\s*}/g,'}');
  const o=JSON.parse(x);if(!o.apiKey||!o.projectId)throw 0;return o}
 const SYN={off:'kapalı',load:'bağlanıyor…',in:'giriş yap',conn:'açık',err:'bağlantı hatası',denied:'izin yok'};
-function setSync(k){fb.state=k;const e=fb.user?.email;
+function setSync(k){fb.state=k;(window.FizzCore&&window.FizzCore.onSync||[]).forEach(f=>f(k));const e=fb.user?.email;
  $('#bSync').textContent='☁ Eşitleme: '+SYN[k]+(k==='conn'&&e?' · '+e:'');
  $('#sstate').textContent='Durum: '+SYN[k]+(k==='denied'?' (bu Google hesabı Firestore kurallarında izinli değil)':k==='err'?' (yapılandırmayı ve yetkili alanları kontrol et)':'')+(e&&k==='conn'?' · '+e:'')}
 async function fbInit(){
@@ -611,7 +618,7 @@ function fbListen(){fbStop();const {F}=fb.m;setSync('conn');
    data=[...remote,...local];fb.synced=true;save();render();pushDiff();
    if(local.length)toast(`${local.length} yerel kayıt buluta yüklendi`)}
   else{data=remote;save();render()}
-  setSync('conn')},
+  setSync('conn');(window.FizzCore.onReady||[]).forEach(f=>f())},
   err=>setSync(err&&err.code==='permission-denied'?'denied':'err'))}
 function pushDiff(){if(!fb.synced||!fb.user||!fb.m)return;const {F}=fb.m;const cur=new Set();
  data.forEach(b=>{cur.add(b.id);const j=cj(b);if(fb.last[b.id]!==j){fb.last[b.id]=j;
@@ -626,11 +633,11 @@ $('#sIn').onclick=async()=>{if(!fb.m){toast('Önce yapılandırmayı kaydet');re
  try{await fb.m.Au.signInWithPopup(fb.auth,new fb.m.Au.GoogleAuthProvider());sdlg.close()}catch(e){toast('Giriş olmadı: '+(e.code||'hata'))}};
 $('#sOut').onclick=async()=>{if(fb.m)await fb.m.Au.signOut(fb.auth);toast('Çıkış yapıldı')};
 $('#sRm').onclick=()=>{if(confirm('Bu tarayıcıdaki bulut bağlantısı kaldırılsın mı? Liste bu tarayıcıda kalır, bulutta silinmez.')){localStorage.removeItem(FBK);location.reload()}};
-window.FizzCore={demo:DEMO,toast,esc,uid,biz:()=>data,
+window.FizzCore={demo:DEMO,onSync:[],onReady:[],signIn:async()=>{if(!fb.m){toast('Bağlantı kurulamadı');return}try{await fb.m.Au.signInWithPopup(fb.auth,new fb.m.Au.GoogleAuthProvider())}catch(e){toast('Giriş olmadı: '+(e.code||'hata'))}},signOut:async()=>{if(fb.m)await fb.m.Au.signOut(fb.auth)},toast,esc,uid,biz:()=>data,
  addBiz:o=>{const b=normItem({...o,web:'unk',status:o.status||'yeni'});data.unshift(b);persist();return b},
  seedBiz:()=>{if(data.length)return;const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
   data=[normItem({name:'Kafe Prizren',category:'Kafe',phone:'+383 44 000 111',address:'Priştine',web:'no',status:'aranacak',follow:d(0),notes:'Instagram hesabı yok.'}),normItem({name:'Dental Plus',category:'Diş kliniği',phone:'+383 49 222 333',address:'Priştine',web:'yes',webUrl:'dentalplus.example',status:'teklif',follow:d(2),soc:{ig:{has:true,url:'@dentalplus'}}})];persist()}};
-if(!DEMO)fbInit();
+if(!DEMO)fbInit();else document.body.classList.remove('locked');
 
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 render();
@@ -851,7 +858,13 @@ if(C.demo&&!store.talepler.length&&!store.finans.length&&!localStorage.getItem(P
  store.finans=[{id:uid(),created:now,kind:'gelir',title:'Mbreti i Flokut aylık',amount:750,cur:'EUR',category:'Müşteri ödemesi',date:d(-3),repeat:'aylik'},{id:uid(),created:now,kind:'gelir',title:'Tayga Pets aylık',amount:500,cur:'EUR',category:'Müşteri ödemesi',date:d(-2),repeat:'aylik'},{id:uid(),created:now,kind:'gider',title:'Adobe + Figma',amount:90,cur:'EUR',category:'Araçlar / abonelikler',date:d(-20),repeat:'aylik'},{id:uid(),created:now,kind:'gider',title:'Hosting + alan adı',amount:25,cur:'EUR',category:'Araçlar / abonelikler',date:d(-15),repeat:'aylik'},{id:uid(),created:now,kind:'gider',title:'Reklam bütçesi',amount:200,cur:'EUR',category:'Reklam bütçesi',date:d(-5),repeat:'yok'}];
  for(const k in store)saveLocal(k);localStorage.setItem(PFX+'seeded','1');
  C.seedBiz&&C.seedBiz()}
-const style=document.createElement('style');
+/* ---- giris kapisi ---- */
+(()=>{if(C.demo)return;const body=document.body,msg=$('#gmsg'),bi=$('#gIn'),bo=$('#gOut');
+ const M={load:['Bağlanıyor…',0,0],in:['Devam etmek için Fizz hesabınla giriş yap.',1,0],denied:['Bu Google hesabının panele erişim izni yok.',0,1],err:['Bağlantı kurulamadı. İnternetini kontrol edip sayfayı yenile.',0,1],off:['Bağlantı ayarı bulunamadı.',0,0],conn:['Giriş kontrol ediliyor…',0,0]};
+ C.onSync.push(k=>{if(k!=='conn'&&k!=='load'||!body.classList.contains('locked')){}const m=M[k];if(!m)return;if(k==='denied'||k==='in'||k==='err'||k==='off')body.classList.add('locked');msg.textContent=m[0];bi.hidden=!m[1];bo.hidden=!m[2]});
+ C.onReady.push(()=>{body.classList.remove('locked');draw()});
+ bi.onclick=()=>C.signIn();bo.onclick=()=>C.signOut();
+ setTimeout(()=>{if(body.classList.contains('locked')&&msg.textContent==='Bağlanıyor…'){msg.textContent='Bağlantı yavaş, bekle ya da sayfayı yenile.'}},8000)})();
 show(tab);
 })();
 
