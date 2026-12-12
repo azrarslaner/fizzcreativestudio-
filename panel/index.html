@@ -179,7 +179,7 @@ body.locked>header,body.locked>main,body.locked>footer,body.locked>dialog{displa
 body.locked #gate{display:flex}
 .gbox{color:var(--cream);text-align:center;display:grid;gap:16px;justify-items:center;max-width:380px}
 .gbox h1{font:400 40px/1 Anton,sans-serif;text-transform:uppercase}.gbox p{font:italic 20px 'Instrument Serif',serif;opacity:.9}
-.grow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.gbox .btn:not(.coral){color:var(--cream);border-color:rgba(246,241,234,.5)}
+.gform{display:grid;gap:10px;width:min(320px,90vw)}.gform input{padding:12px 16px;border:1.5px solid rgba(246,241,234,.4);border-radius:999px;background:rgba(246,241,234,.1);color:var(--cream);font:inherit}.gform input::placeholder{color:rgba(246,241,234,.6)}.gform input:focus{outline:2px solid var(--coral);border-color:transparent}.grow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.gbox .btn:not(.coral){color:var(--cream);border-color:rgba(246,241,234,.5)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -316,7 +316,7 @@ service cloud.firestore {
 </dialog>
 <dialog id="sdlg2"><div class="mh"><h2 id="sTitle"></h2></div><div class="mf"><label class="fld"><span>Alıcı</span><select id="sRec"></select></label><label class="fld"><span>Mesaj (göndermeden önce düzenleyebilirsin)</span><textarea id="sBody" rows="9"></textarea></label><div class="mfoot" style="flex-wrap:wrap"><button type="button" class="btn" id="sCancel">Kapat</button><button type="button" class="btn" id="sCopy">Kopyala</button><button type="button" class="btn" id="sMail">E-posta</button><button type="button" class="btn coral" id="sWa">WhatsApp’ta aç</button></div></div></dialog>
 <dialog id="cdlg"><div class="mh"><h2 id="ctitle"></h2></div><form class="mf" id="cform" method="dialog"><div class="cf"></div><div class="mfoot"><button type="button" class="btn" id="cCancel">Vazgeç</button><button type="submit" class="btn coral">Kaydet</button></div></form></dialog>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gbox"><svg viewBox="0 0 420 200" aria-hidden="true" style="height:44px"><g fill="#F6F1EA"><rect width="40" height="200"/><rect width="92" height="36"/><rect y="84" width="82" height="34"/><rect x="106" width="40" height="200"/><rect x="160" width="96" height="36"/></g></svg><h1 id="gt">Fizz. Panel</h1><p id="gmsg">Bağlanıyor…</p><div class="grow"><button class="btn coral" id="gIn" hidden>Google ile giriş yap</button><button class="btn" id="gOut" hidden>Başka hesapla dene</button></div></div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt"><div class="gbox"><svg viewBox="0 0 420 200" aria-hidden="true" style="height:44px"><g fill="#F6F1EA"><rect width="40" height="200"/><rect width="92" height="36"/><rect y="84" width="82" height="34"/><rect x="106" width="40" height="200"/><rect x="160" width="96" height="36"/></g></svg><h1 id="gt">Fizz. Panel</h1><p id="gmsg">Bağlanıyor…</p><form id="gForm" class="gform" hidden autocomplete="on"><input id="gUser" name="username" autocomplete="username" placeholder="Kullanıcı adı" aria-label="Kullanıcı adı" required><input id="gPass" name="password" type="password" autocomplete="current-password" placeholder="Şifre" aria-label="Şifre" required><button class="btn coral" type="submit">Giriş yap</button></form><div class="grow"><button class="btn" id="gIn" hidden>Google ile giriş yap</button><button class="btn" id="gOut" hidden>Başka hesapla dene</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -633,7 +633,7 @@ $('#sIn').onclick=async()=>{if(!fb.m){toast('Önce yapılandırmayı kaydet');re
  try{await fb.m.Au.signInWithPopup(fb.auth,new fb.m.Au.GoogleAuthProvider());sdlg.close()}catch(e){toast('Giriş olmadı: '+(e.code||'hata'))}};
 $('#sOut').onclick=async()=>{if(fb.m)await fb.m.Au.signOut(fb.auth);toast('Çıkış yapıldı')};
 $('#sRm').onclick=()=>{if(confirm('Bu tarayıcıdaki bulut bağlantısı kaldırılsın mı? Liste bu tarayıcıda kalır, bulutta silinmez.')){localStorage.removeItem(FBK);location.reload()}};
-window.FizzCore={demo:DEMO,onSync:[],onReady:[],signIn:async()=>{if(!fb.m){toast('Bağlantı kurulamadı');return}try{await fb.m.Au.signInWithPopup(fb.auth,new fb.m.Au.GoogleAuthProvider())}catch(e){toast('Giriş olmadı: '+(e.code||'hata'))}},signOut:async()=>{if(fb.m)await fb.m.Au.signOut(fb.auth)},toast,esc,uid,biz:()=>data,
+window.FizzCore={demo:DEMO,onSync:[],onReady:[],signIn:async()=>{if(!fb.m){toast('Bağlantı kurulamadı');return}try{await fb.m.Au.signInWithPopup(fb.auth,new fb.m.Au.GoogleAuthProvider())}catch(e){toast('Giriş olmadı: '+(e.code||'hata'))}},signOut:async()=>{if(fb.m)await fb.m.Au.signOut(fb.auth)},signInPw:async(u,p)=>{if(!fb.m){toast('Bağlantı kurulamadı');return}try{await fb.m.Au.signInWithEmailAndPassword(fb.auth,String(u).trim().toLowerCase()+'@panel.fizzcreativestudio.com',p)}catch(e){toast(e.code==='auth/too-many-requests'?'Çok fazla deneme, biraz bekle':'Kullanıcı adı veya şifre yanlış')}},toast,esc,uid,biz:()=>data,
  addBiz:o=>{const b=normItem({...o,web:'unk',status:o.status||'yeni'});data.unshift(b);persist();return b},
  seedBiz:()=>{if(data.length)return;const d=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
   data=[normItem({name:'Kafe Prizren',category:'Kafe',phone:'+383 44 000 111',address:'Priştine',web:'no',status:'aranacak',follow:d(0),notes:'Instagram hesabı yok.'}),normItem({name:'Dental Plus',category:'Diş kliniği',phone:'+383 49 222 333',address:'Priştine',web:'yes',webUrl:'dentalplus.example',status:'teklif',follow:d(2),soc:{ig:{has:true,url:'@dentalplus'}}})];persist()}};
@@ -861,9 +861,9 @@ if(C.demo&&!store.talepler.length&&!store.finans.length&&!localStorage.getItem(P
 /* ---- giris kapisi ---- */
 (()=>{if(C.demo)return;const body=document.body,msg=$('#gmsg'),bi=$('#gIn'),bo=$('#gOut');
  const M={load:['Bağlanıyor…',0,0],in:['Devam etmek için Fizz hesabınla giriş yap.',1,0],denied:['Bu Google hesabının panele erişim izni yok.',0,1],err:['Bağlantı kurulamadı. İnternetini kontrol edip sayfayı yenile.',0,1],off:['Bağlantı ayarı bulunamadı.',0,0],conn:['Giriş kontrol ediliyor…',0,0]};
- C.onSync.push(k=>{if(k!=='conn'&&k!=='load'||!body.classList.contains('locked')){}const m=M[k];if(!m)return;if(k==='denied'||k==='in'||k==='err'||k==='off')body.classList.add('locked');msg.textContent=m[0];bi.hidden=!m[1];bo.hidden=!m[2]});
+ C.onSync.push(k=>{if(k!=='conn'&&k!=='load'||!body.classList.contains('locked')){}const m=M[k];if(!m)return;if(k==='denied'||k==='in'||k==='err'||k==='off')body.classList.add('locked');msg.textContent=m[0];bi.hidden=!m[1];bo.hidden=!m[2];$('#gForm').hidden=!m[1]});
  C.onReady.push(()=>{body.classList.remove('locked');draw()});
- bi.onclick=()=>C.signIn();bo.onclick=()=>C.signOut();
+ bi.onclick=()=>C.signIn();$('#gForm').addEventListener('submit',e=>{e.preventDefault();C.signInPw($('#gUser').value,$('#gPass').value)});bo.onclick=()=>C.signOut();
  setTimeout(()=>{if(body.classList.contains('locked')&&msg.textContent==='Bağlanıyor…'){msg.textContent='Bağlantı yavaş, bekle ya da sayfayı yenile.'}},8000)})();
 show(tab);
 })();
