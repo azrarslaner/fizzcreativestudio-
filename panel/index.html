@@ -605,11 +605,11 @@ async function fbInit(){
  const cfg=fbCfg();if(!cfg){setSync('off');return}
  setSync('load');
  try{const B='https://www.gstatic.com/firebasejs/10.12.2/';
-  const [A,Au,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
-  const app=A.initializeApp(cfg);fb.auth=Au.getAuth(app);fb.db=F.getFirestore(app);fb.m={Au,F};
+  window.__stage='sdk';const [A,Au,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  window.__stage='auth';const app=A.initializeApp(cfg);fb.auth=Au.getAuth(app);fb.db=F.getFirestore(app);fb.m={Au,F};
   Au.onAuthStateChanged(fb.auth,u=>{fb.user=u;if(u)fbListen();else{fbStop();setSync('in')}})}
  catch(e){setSync('err')}}
-function fbStop(){(window.FizzCore.onStop||[]).forEach(f=>f());if(fb.unsub){fb.unsub();fb.unsub=null}fb.synced=false;fb.last={}}
+window.__stage='start';setTimeout(()=>{if(fb.state==='load'){const g=document.querySelector('#gmsg');if(g)g.textContent='Bağlantı çok uzun sürdü ('+window.__stage+'). Sayfayı yenile; olmazsa Chrome/Safari ile aç, reklam engelleyiciyi kapat.'}},9000);function fbStop(){(window.FizzCore.onStop||[]).forEach(f=>f());if(fb.unsub){fb.unsub();fb.unsub=null}fb.synced=false;fb.last={}}
 function fbListen(){fbStop();const {F}=fb.m;setSync('conn');
  (window.FizzCore.onListen||[]).forEach(f=>f(fb));
  fb.unsub=F.onSnapshot(F.collection(fb.db,'isletmeler'),snap=>{
